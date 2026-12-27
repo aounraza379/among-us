@@ -1,0 +1,170 @@
+name: Build, Test & Release
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-test-package:
+    name: Build, Test & Package (Windows & Linux Proton)
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Restore NuGet packages
+        run: dotnet restore AmongUsChristmasTheme.sln
+
+      - name: Build solution (Release)
+        run: dotnet build AmongUsChristmasTheme.sln -c Release --no-restore
+
+      - name: Run automated validation tests
+        run: dotnet test tests/AmongUsChristmasTheme.Tests/AmongUsChristmasTheme.Tests.csproj -c Release --no-build --verbosity normal
+
+      - name: Resolve package version
+        id: version
+        shell: bash
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            VERSION="${GITHUB_REF_NAME}"
+          else
+            SHORT_SHA="${GITHUB_SHA::7}"
+            VERSION="v1.0.0-ci-${SHORT_SHA}"
+          fi
+          echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
+          echo "Resolved release version: ${VERSION}"
+
+      - name: Package release zips (Windows, Linux Proton, and canonical)
+        shell: bash
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+
+          STAGE_DIR="$(mktemp -d)"
+          PLUGIN_OUT="${STAGE_DIR}/BepInEx/plugins/AmongUsChristmasTheme"
+          mkdir -p "${PLUGIN_OUT}/themes/christmas/assets"
+
+          cp "bin/Release/net6.0/AmongUsChristmasTheme.dll" "${PLUGIN_OUT}/AmongUsChristmasTheme.dll"
+          cp "bin/Release/net6.0/themes/christmas/skeld.json" "${PLUGIN_OUT}/themes/christmas/skeld.json"
+          cp bin/Release/net6.0/themes/christmas/assets/*.png "${PLUGIN_OUT}/themes/christmas/assets/"
+
+          mkdir -p dist
+
+          CANONICAL_ZIP="dist/AmongUsChristmasTheme-${VERSION}.zip"
+          WINDOWS_ZIP="dist/AmongUsChristmasTheme-${VERSION}-windows.zip"
+          PROTON_ZIP="dist/AmongUsChristmasTheme-${VERSION}-linux-proton.zip"
+
+          (
+            cd "${STAGE_DIR}"
+            zip -r -9 "${GITHUB_WORKSPACE}/${CANONICAL_ZIP}" "BepInEx"
+          )
+
+          cp "${CANONICAL_ZIP}" "${WINDOWS_ZIP}"
+
+          PROTON_STAGE="$(mktemp -d)"
+          cp -r "${STAGE_DIR}/BepInEx" "${PROTON_STAGE}/BepInEx"
+          PROTON_STAGE="${PROTON_STAGE}" python3 -c '
+          import os, pathlib, textwrap
+          out = pathlib.Path(os.environ["PROTON_STAGE"]) / "BepInEx/plugins/AmongUsChristmasTheme/INSTALL_PROTON.txt"
+          out.write_text(textwrap.dedent("""\
+              AmongUsChristmasTheme - Ubuntu Linux (Steam Proton) Quick Install
+              ==================================================================
+              1. Extract this zip directly into your Among Us Steam folder:
+                 ~/.local/share/Steam/steamapps/common/Among Us/
+              2. In Steam -> Among Us -> Properties -> General -> Launch Options, set:
+                 WINEDLLOVERRIDES="winhttp=n,b" %command%
+              3. Ensure BepInEx 6 Unity IL2CPP and Reactor are installed under BepInEx/.
+              4. Launch Among Us and press F9 in-game to open the Debug Inspector.
+          """), encoding="utf-8")
+          '
+
+          (
+            cd "${PROTON_STAGE}"
+            zip -r -9 "${GITHUB_WORKSPACE}/${PROTON_ZIP}" "BepInEx"
+          )
+
+          rm -rf "${STAGE_DIR}" "${PROTON_STAGE}"
+
+      - name: Verify zip archives (layout & no stray build files)
+        shell: python
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          import os
+          import zipfile
+
+          version = os.environ["VERSION"]
+          zips = [
+              f"dist/AmongUsChristmasTheme-{version}.zip",
+              f"dist/AmongUsChristmasTheme-{version}-windows.zip",
+              f"dist/AmongUsChristmasTheme-{version}-linux-proton.zip",
+          ]
+
+          required = {
+              "BepInEx/plugins/AmongUsChristmasTheme/AmongUsChristmasTheme.dll",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/christmas/skeld.json",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/christmas/assets/christmas_tree.png",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/christmas/assets/string_lights_0.png",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/christmas/assets/string_lights_1.png",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/christmas/assets/string_lights_2.png",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/christmas/assets/wrapped_presents.png",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/christmas/assets/wreath.png",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/christmas/assets/snowdrift.png",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/christmas/assets/icicles.png",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/christmas/assets/snowflake.png",
+          }
+
+          for path in zips:
+              assert os.path.isfile(path), f"Missing zip: {path}"
+              with zipfile.ZipFile(path, "r") as zf:
+                  names = [n for n in zf.namelist() if not n.endswith("/")]
+                  name_set = set(names)
+                  missing = required - name_set
+                  assert not missing, f"{path} missing required entries: {sorted(missing)}"
+                  for n in names:
+                      assert "\\" not in n, f"{path} contains backslash entry: {n}"
+                      assert not n.endswith(".cs"), f"{path} contains source file: {n}"
+                      assert "/bin/" not in f"/{n}" and "/obj/" not in f"/{n}", f"{path} contains build dir: {n}"
+              print(f"Verified {path} ({len(names)} files)")
+
+      - name: Upload packaged release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: AmongUsChristmasTheme-${{ steps.version.outputs.version }}
+          path: |
+            dist/AmongUsChristmasTheme-${{ steps.version.outputs.version }}.zip
+            dist/AmongUsChristmasTheme-${{ steps.version.outputs.version }}-windows.zip
+            dist/AmongUsChristmasTheme-${{ steps.version.outputs.version }}-linux-proton.zip
+          if-no-files-found: error
+
+      - name: Create GitHub Release on version tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/AmongUsChristmasTheme-${{ steps.version.outputs.version }}.zip
+            dist/AmongUsChristmasTheme-${{ steps.version.outputs.version }}-windows.zip
+            dist/AmongUsChristmasTheme-${{ steps.version.outputs.version }}-linux-proton.zip
