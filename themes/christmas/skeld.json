@@ -1,0 +1,631 @@
+{
+  "schemaVersion": 1,
+  "themeId": "christmas",
+  "map": "Skeld",
+  "rooms": {
+    "Cafeteria": {
+      "minX": -6.5,
+      "maxX": 4.5,
+      "minY": -2.0,
+      "maxY": 5.5
+    },
+    "Admin": {
+      "minX": 1.5,
+      "maxX": 7.2,
+      "minY": -9.5,
+      "maxY": -5.5
+    },
+    "Weapons": {
+      "minX": 7.0,
+      "maxX": 12.2,
+      "minY": 0.0,
+      "maxY": 4.8
+    },
+    "Navigation": {
+      "minX": 15.0,
+      "maxX": 18.6,
+      "minY": -6.2,
+      "maxY": -2.2
+    },
+    "MedBay": {
+      "minX": -10.6,
+      "maxX": -6.8,
+      "minY": -5.6,
+      "maxY": -1.4
+    },
+    "Electrical": {
+      "minX": -10.2,
+      "maxX": -5.8,
+      "minY": -12.6,
+      "maxY": -7.4
+    },
+    "Storage": {
+      "minX": -4.6,
+      "maxX": 1.2,
+      "minY": -16.6,
+      "maxY": -9.4
+    }
+  },
+  "props": [
+    {
+      "id": "cafeteria_tree",
+      "room": "Cafeteria",
+      "sprite": "christmas_tree.png",
+      "x": -5.2,
+      "y": 3.6,
+      "scale": 0.95,
+      "rotation": 0.0,
+      "layer": "ysort",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.12,
+      "animation": {
+        "type": "sway",
+        "amplitude": 1.5,
+        "speed": 1.6
+      }
+    },
+    {
+      "id": "cafeteria_presents",
+      "room": "Cafeteria",
+      "sprite": "wrapped_presents.png",
+      "x": -3.8,
+      "y": 3.2,
+      "scale": 0.85,
+      "rotation": 0.0,
+      "layer": "ysort",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.2,
+      "animation": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "cafeteria_wreath",
+      "room": "Cafeteria",
+      "sprite": "wreath.png",
+      "x": -1.0,
+      "y": 4.9,
+      "scale": 0.8,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "sway",
+        "amplitude": 2.0,
+        "speed": 1.4
+      }
+    },
+    {
+      "id": "cafeteria_lights_left",
+      "room": "Cafeteria",
+      "sprite": "string_lights_0.png",
+      "x": -3.5,
+      "y": 5.0,
+      "scale": 1.0,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 1,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "frames",
+        "frames": [
+          "string_lights_0.png",
+          "string_lights_1.png",
+          "string_lights_2.png"
+        ],
+        "fps": 2.5
+      }
+    },
+    {
+      "id": "cafeteria_lights_right",
+      "room": "Cafeteria",
+      "sprite": "string_lights_0.png",
+      "x": 1.8,
+      "y": 5.0,
+      "scale": 1.0,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 1,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "frames",
+        "frames": [
+          "string_lights_0.png",
+          "string_lights_1.png",
+          "string_lights_2.png"
+        ],
+        "fps": 2.5
+      }
+    },
+    {
+      "id": "cafeteria_snowdrift",
+      "room": "Cafeteria",
+      "sprite": "snowdrift.png",
+      "x": 3.3,
+      "y": -1.2,
+      "scale": 0.9,
+      "rotation": 0.0,
+      "layer": "background",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "cafeteria_icicles",
+      "room": "Cafeteria",
+      "sprite": "icicles.png",
+      "x": 0.4,
+      "y": 5.1,
+      "scale": 0.9,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.85,
+      "animation": {
+        "type": "twinkle",
+        "amplitude": 0.12,
+        "speed": 2.0
+      }
+    },
+    {
+      "id": "admin_wreath",
+      "room": "Admin",
+      "sprite": "wreath.png",
+      "x": 3.0,
+      "y": -6.0,
+      "scale": 0.75,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "sway",
+        "amplitude": 1.8,
+        "speed": 1.3
+      }
+    },
+    {
+      "id": "admin_lights",
+      "room": "Admin",
+      "sprite": "string_lights_0.png",
+      "x": 5.2,
+      "y": -5.8,
+      "scale": 0.95,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 1,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "frames",
+        "frames": [
+          "string_lights_0.png",
+          "string_lights_1.png",
+          "string_lights_2.png"
+        ],
+        "fps": 2.5
+      }
+    },
+    {
+      "id": "admin_presents",
+      "room": "Admin",
+      "sprite": "wrapped_presents.png",
+      "x": 6.2,
+      "y": -8.7,
+      "scale": 0.8,
+      "rotation": 0.0,
+      "layer": "ysort",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.2,
+      "animation": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "admin_snowdrift",
+      "room": "Admin",
+      "sprite": "snowdrift.png",
+      "x": 2.4,
+      "y": -8.9,
+      "scale": 0.85,
+      "rotation": 0.0,
+      "layer": "background",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "weapons_tree",
+      "room": "Weapons",
+      "sprite": "christmas_tree.png",
+      "x": 11.1,
+      "y": 3.3,
+      "scale": 0.88,
+      "rotation": 0.0,
+      "layer": "ysort",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.12,
+      "animation": {
+        "type": "sway",
+        "amplitude": 1.2,
+        "speed": 1.5
+      }
+    },
+    {
+      "id": "weapons_presents",
+      "room": "Weapons",
+      "sprite": "wrapped_presents.png",
+      "x": 10.0,
+      "y": 2.9,
+      "scale": 0.8,
+      "rotation": 0.0,
+      "layer": "ysort",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.2,
+      "animation": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "weapons_lights",
+      "room": "Weapons",
+      "sprite": "string_lights_0.png",
+      "x": 9.4,
+      "y": 4.4,
+      "scale": 0.95,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 1,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "frames",
+        "frames": [
+          "string_lights_0.png",
+          "string_lights_1.png",
+          "string_lights_2.png"
+        ],
+        "fps": 2.5
+      }
+    },
+    {
+      "id": "weapons_icicles",
+      "room": "Weapons",
+      "sprite": "icicles.png",
+      "x": 7.9,
+      "y": 4.4,
+      "scale": 0.85,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.85,
+      "animation": {
+        "type": "twinkle",
+        "amplitude": 0.12,
+        "speed": 1.8
+      }
+    },
+    {
+      "id": "navigation_wreath",
+      "room": "Navigation",
+      "sprite": "wreath.png",
+      "x": 16.0,
+      "y": -2.7,
+      "scale": 0.72,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "sway",
+        "amplitude": 1.6,
+        "speed": 1.4
+      }
+    },
+    {
+      "id": "navigation_lights",
+      "room": "Navigation",
+      "sprite": "string_lights_0.png",
+      "x": 16.9,
+      "y": -2.5,
+      "scale": 0.88,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 1,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "frames",
+        "frames": [
+          "string_lights_0.png",
+          "string_lights_1.png",
+          "string_lights_2.png"
+        ],
+        "fps": 2.5
+      }
+    },
+    {
+      "id": "navigation_snowdrift",
+      "room": "Navigation",
+      "sprite": "snowdrift.png",
+      "x": 15.9,
+      "y": -5.6,
+      "scale": 0.8,
+      "rotation": 0.0,
+      "layer": "background",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "navigation_icicles",
+      "room": "Navigation",
+      "sprite": "icicles.png",
+      "x": 17.6,
+      "y": -2.4,
+      "scale": 0.8,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.85,
+      "animation": {
+        "type": "twinkle",
+        "amplitude": 0.12,
+        "speed": 2.1
+      }
+    },
+    {
+      "id": "medbay_wreath",
+      "room": "MedBay",
+      "sprite": "wreath.png",
+      "x": -9.5,
+      "y": -1.9,
+      "scale": 0.75,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "sway",
+        "amplitude": 1.6,
+        "speed": 1.3
+      }
+    },
+    {
+      "id": "medbay_lights",
+      "room": "MedBay",
+      "sprite": "string_lights_0.png",
+      "x": -8.2,
+      "y": -1.7,
+      "scale": 0.9,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 1,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "frames",
+        "frames": [
+          "string_lights_0.png",
+          "string_lights_1.png",
+          "string_lights_2.png"
+        ],
+        "fps": 2.5
+      }
+    },
+    {
+      "id": "medbay_presents",
+      "room": "MedBay",
+      "sprite": "wrapped_presents.png",
+      "x": -9.8,
+      "y": -4.7,
+      "scale": 0.8,
+      "rotation": 0.0,
+      "layer": "ysort",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.2,
+      "animation": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "medbay_snowdrift",
+      "room": "MedBay",
+      "sprite": "snowdrift.png",
+      "x": -7.6,
+      "y": -5.1,
+      "scale": 0.8,
+      "rotation": 0.0,
+      "layer": "background",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "electrical_lights",
+      "room": "Electrical",
+      "sprite": "string_lights_0.png",
+      "x": -8.6,
+      "y": -7.8,
+      "scale": 0.9,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 1,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "frames",
+        "frames": [
+          "string_lights_0.png",
+          "string_lights_1.png",
+          "string_lights_2.png"
+        ],
+        "fps": 2.5
+      }
+    },
+    {
+      "id": "electrical_icicles",
+      "room": "Electrical",
+      "sprite": "icicles.png",
+      "x": -6.8,
+      "y": -7.7,
+      "scale": 0.85,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.85,
+      "animation": {
+        "type": "twinkle",
+        "amplitude": 0.12,
+        "speed": 2.2
+      }
+    },
+    {
+      "id": "electrical_presents",
+      "room": "Electrical",
+      "sprite": "wrapped_presents.png",
+      "x": -9.4,
+      "y": -11.4,
+      "scale": 0.8,
+      "rotation": 0.0,
+      "layer": "ysort",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.2,
+      "animation": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "electrical_snowdrift",
+      "room": "Electrical",
+      "sprite": "snowdrift.png",
+      "x": -6.7,
+      "y": -11.9,
+      "scale": 0.82,
+      "rotation": 0.0,
+      "layer": "background",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "storage_tree",
+      "room": "Storage",
+      "sprite": "christmas_tree.png",
+      "x": -3.6,
+      "y": -10.8,
+      "scale": 0.92,
+      "rotation": 0.0,
+      "layer": "ysort",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.12,
+      "animation": {
+        "type": "sway",
+        "amplitude": 1.4,
+        "speed": 1.5
+      }
+    },
+    {
+      "id": "storage_presents",
+      "room": "Storage",
+      "sprite": "wrapped_presents.png",
+      "x": -2.4,
+      "y": -11.3,
+      "scale": 0.85,
+      "rotation": 0.0,
+      "layer": "ysort",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.2,
+      "animation": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "storage_wreath",
+      "room": "Storage",
+      "sprite": "wreath.png",
+      "x": -1.6,
+      "y": -9.8,
+      "scale": 0.78,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "sway",
+        "amplitude": 1.8,
+        "speed": 1.4
+      }
+    },
+    {
+      "id": "storage_snowdrift",
+      "room": "Storage",
+      "sprite": "snowdrift.png",
+      "x": 0.2,
+      "y": -15.7,
+      "scale": 0.9,
+      "rotation": 0.0,
+      "layer": "background",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "storage_icicles",
+      "room": "Storage",
+      "sprite": "icicles.png",
+      "x": -0.2,
+      "y": -9.7,
+      "scale": 0.9,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.85,
+      "animation": {
+        "type": "twinkle",
+        "amplitude": 0.12,
+        "speed": 2.0
+      }
+    }
+  ]
+}
