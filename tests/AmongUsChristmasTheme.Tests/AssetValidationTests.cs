@@ -40,6 +40,8 @@ public sealed class AssetValidationTests
 
         requiredAssets.Add("snowflake.png");
 
+        string[] softFxAssets = { "ground_shadow.png", "warm_glow.png" };
+
         string[] diskPngs = Directory.GetFiles(assetsDir, "*.png", SearchOption.TopDirectoryOnly)
             .Select(Path.GetFileName)
             .Where(name => name is not null)
@@ -71,6 +73,22 @@ public sealed class AssetValidationTests
             totalDecodedRgbaBytes += png.DecodedRgbaBytes;
         }
 
+        foreach (string fxName in softFxAssets)
+        {
+            Assert.Contains(fxName, diskPngs);
+            string fxPath = Path.Combine(assetsDir, fxName);
+            PngInspectionResult fxPng = PngInspector.Inspect(fxPath);
+            Assert.Equal(8, fxPng.BitDepth);
+            Assert.Equal(6, fxPng.ColorType);
+            Assert.InRange(fxPng.Width, 1, MaxDimension);
+            Assert.InRange(fxPng.Height, 1, MaxDimension);
+            Assert.True(fxPng.IsPowerOfTwoDimensions, $"FX asset '{fxName}' dimensions {fxPng.Width}x{fxPng.Height} are not power-of-two.");
+            Assert.True(fxPng.HasFullyTransparentPixel, $"FX asset '{fxName}' must have transparent edges.");
+            Assert.True(fxPng.SemiTransparentPixelCount > 0, $"FX asset '{fxName}' must contain soft semi-transparent pixels.");
+            Assert.True(fxPng.DecodedRgbaBytes <= MaxSingleSpriteRgbaBytes);
+            totalDecodedRgbaBytes += fxPng.DecodedRgbaBytes;
+        }
+
         Assert.True(
             totalDecodedRgbaBytes <= MaxTotalRgbaBytes,
             $"Total decoded RGBA footprint {totalDecodedRgbaBytes} bytes exceeds 4 MiB limit ({MaxTotalRgbaBytes} bytes).");
@@ -85,7 +103,7 @@ public sealed class AssetValidationTests
         string assetsDir = Path.Combine(repoRoot, "themes", "christmas", "assets");
         string[] files = Directory.GetFiles(assetsDir, "*.png", SearchOption.TopDirectoryOnly);
 
-        Assert.Equal(9, files.Length);
+        Assert.Equal(13, files.Length);
         foreach (string file in files)
         {
             PngInspectionResult result = PngInspector.Inspect(file);

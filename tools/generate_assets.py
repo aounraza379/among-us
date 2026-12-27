@@ -677,6 +677,136 @@ def generate_snowflake() -> None:
     save_asset(outlined, "snowflake.png", w, h)
 
 
+def generate_garland() -> None:
+    """256x128 festive evergreen swag garland with gold ribbon, red berries, and thick outline."""
+    w, h = 256, 128
+    canvas = new_canvas(w, h)
+
+    p0 = (16 * SS, 30 * SS)
+    p1 = (128 * SS, 92 * SS)
+    p2 = (240 * SS, 30 * SS)
+
+    boughs = new_canvas(w, h)
+    bd = ImageDraw.Draw(boughs)
+    steps = 22
+    for i in range(steps + 1):
+        t = i / steps
+        gx, gy = bezier_point(p0, p1, p2, t)
+        r = (16.5 + 3.5 * math.sin(t * math.pi)) * SS
+        col = (24, 114, 62, 255) if i % 2 == 0 else (38, 158, 86, 255)
+        draw_circle(bd, gx, gy, r, col)
+        # Upper-left bright pine highlight tuft
+        draw_circle(bd, gx - 3 * SS, gy - 4 * SS, r * 0.52, (72, 198, 116, 255))
+
+    boughs_outlined = add_outline_to_layer(boughs, 4.5 * SS)
+    canvas.alpha_composite(boughs_outlined)
+
+    # Gold satin ribbon weaving along the swag
+    ribbon = new_canvas(w, h)
+    rd = ImageDraw.Draw(ribbon)
+    pts = [bezier_point(p0, p1, p2, i / 36.0) for i in range(37)]
+    wave_pts = [(x, y + math.sin(i * 0.75) * 7 * SS) for i, (x, y) in enumerate(pts)]
+    rd.line(wave_pts, fill=OUTLINE, width=10 * SS, joint="curve")
+    rd.line(wave_pts, fill=(247, 198, 49, 255), width=6 * SS, joint="curve")
+    rd.line([(x, y - 1.5 * SS) for x, y in wave_pts], fill=(255, 240, 165, 255), width=2 * SS, joint="curve")
+    canvas.alpha_composite(ribbon)
+
+    # Red holly berries + bows at ends & center
+    orn = new_canvas(w, h)
+    od = ImageDraw.Draw(orn)
+    for frac in (0.2, 0.38, 0.62, 0.8):
+        bx, by = bezier_point(p0, p1, p2, frac)
+        for dx, dy in [(-4 * SS, -2 * SS), (4 * SS, -1 * SS), (0, 4 * SS)]:
+            draw_circle(od, bx + dx, by + dy, 4.2 * SS, OUTLINE)
+            draw_circle(od, bx + dx, by + dy, 2.7 * SS, (230, 50, 66, 255))
+            draw_circle(od, bx + dx - 0.8 * SS, by + dy - 0.8 * SS, 0.9 * SS, WHITE)
+    canvas.alpha_composite(orn)
+
+    # Center red velvet bow
+    bow = new_canvas(w, h)
+    bwd = ImageDraw.Draw(bow)
+    cx, cy = bezier_point(p0, p1, p2, 0.5)
+    bwd.polygon([(cx - 3 * SS, cy), (cx - 16 * SS, cy + 20 * SS), (cx - 7 * SS, cy + 16 * SS)], fill=(185, 32, 46, 255))
+    bwd.polygon([(cx + 3 * SS, cy), (cx + 16 * SS, cy + 20 * SS), (cx + 7 * SS, cy + 16 * SS)], fill=(185, 32, 46, 255))
+    bwd.ellipse((cx - 21 * SS, cy - 10 * SS, cx - 2 * SS, cy + 7 * SS), fill=(230, 55, 70, 255))
+    bwd.ellipse((cx + 2 * SS, cy - 10 * SS, cx + 21 * SS, cy + 7 * SS), fill=(210, 42, 58, 255))
+    bwd.ellipse((cx - 17 * SS, cy - 6 * SS, cx - 7 * SS, cy + 1 * SS), fill=(255, 115, 128, 255))
+    draw_circle(bwd, cx, cy, 6.5 * SS, (235, 62, 76, 255))
+    canvas.alpha_composite(add_outline_to_layer(bow, 3.5 * SS))
+
+    save_asset(canvas, "garland.png", w, h)
+
+
+def generate_frost_patch() -> None:
+    """256x128 Among Us-style icy frost/snow floor patch with crisp shading and crystal glints."""
+    w, h = 256, 128
+    patch = new_canvas(w, h)
+    d = ImageDraw.Draw(patch)
+
+    # Organic multi-lobe floor frost silhouette
+    base_ice = (222, 242, 255, 255)
+    d.ellipse((18 * SS, 34 * SS, 140 * SS, 108 * SS), fill=base_ice)
+    d.ellipse((86 * SS, 22 * SS, 210 * SS, 102 * SS), fill=base_ice)
+    d.ellipse((142 * SS, 42 * SS, 238 * SS, 106 * SS), fill=base_ice)
+    d.ellipse((46 * SS, 50 * SS, 182 * SS, 114 * SS), fill=base_ice)
+
+    shade = new_canvas(w, h)
+    sd = ImageDraw.Draw(shade)
+    # Cool icy shadow rim on lower-right
+    sd.ellipse((62 * SS, 66 * SS, 242 * SS, 122 * SS), fill=(168, 214, 244, 255))
+    # Bright snow highlights on upper-left
+    sd.ellipse((32 * SS, 40 * SS, 124 * SS, 76 * SS), fill=(246, 252, 255, 255))
+    sd.ellipse((100 * SS, 28 * SS, 184 * SS, 66 * SS), fill=WHITE)
+    sd.ellipse((158 * SS, 48 * SS, 218 * SS, 74 * SS), fill=(244, 251, 255, 255))
+    # Crisp ice crystal sparkle diamonds
+    for sx, sy, sr in [(74, 62, 7), (146, 54, 8), (192, 74, 6)]:
+        draw_star(sd, sx * SS, sy * SS, sr * SS, sr * 0.35 * SS, 4, (132, 198, 240, 255), rotation_deg=0.0)
+        draw_star(sd, (sx - 1) * SS, (sy - 1) * SS, sr * 0.55 * SS, sr * 0.2 * SS, 4, WHITE, rotation_deg=0.0)
+
+    patch_shaded = clip_and_composite(patch, shade)
+    outlined = add_outline_to_layer(patch_shaded, 3.5 * SS, OUTLINE)
+    save_asset(outlined, "frost_patch.png", w, h)
+
+
+def generate_ground_shadow() -> None:
+    """128x64 soft elliptical 2D contact shadow for grounding standing props on the floor."""
+    w, h = 128, 64
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    nx = (xx - (w - 1) * 0.5) / (w * 0.44)
+    ny = (yy - (h - 1) * 0.5) / (h * 0.38)
+    r = np.sqrt(nx * nx + ny * ny)
+    alpha = np.clip(1.0 - r, 0.0, 1.0) ** 1.8 * 0.46
+    alpha = np.where(r >= 1.0, 0.0, alpha)
+
+    arr = np.zeros((h, w, 4), dtype=np.uint8)
+    arr[..., 0] = 14
+    arr[..., 1] = 20
+    arr[..., 2] = 36
+    arr[..., 3] = np.clip(alpha * 255.0 + 0.5, 0, 255).astype(np.uint8)
+    ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(arr, mode="RGBA").save(ASSETS_DIR / "ground_shadow.png", format="PNG", optimize=True)
+
+
+def generate_warm_glow() -> None:
+    """128x128 soft warm golden radial 2D light halo for trees, wreaths, and string lights."""
+    w, h = 128, 128
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    nx = (xx - (w - 1) * 0.5) / (w * 0.48)
+    ny = (yy - (h - 1) * 0.5) / (h * 0.48)
+    r = np.sqrt(nx * nx + ny * ny)
+    falloff = np.clip(1.0 - r, 0.0, 1.0) ** 2.1
+    alpha = np.where(r >= 1.0, 0.0, falloff * 0.52)
+
+    # Warm gold core fading to festive amber
+    arr = np.zeros((h, w, 4), dtype=np.uint8)
+    arr[..., 0] = 255
+    arr[..., 1] = np.clip(235 - r * 55, 160, 255).astype(np.uint8)
+    arr[..., 2] = np.clip(165 - r * 95, 55, 200).astype(np.uint8)
+    arr[..., 3] = np.clip(alpha * 255.0 + 0.5, 0, 255).astype(np.uint8)
+    ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(arr, mode="RGBA").save(ASSETS_DIR / "warm_glow.png", format="PNG", optimize=True)
+
+
 def main() -> None:
     generate_christmas_tree()
     for frame in range(3):
@@ -686,7 +816,11 @@ def main() -> None:
     generate_snowdrift()
     generate_icicles()
     generate_snowflake()
-    print(f"Generated 9 PNG assets in {ASSETS_DIR}")
+    generate_garland()
+    generate_frost_patch()
+    generate_ground_shadow()
+    generate_warm_glow()
+    print(f"Generated 13 PNG assets in {ASSETS_DIR}")
 
 
 if __name__ == "__main__":

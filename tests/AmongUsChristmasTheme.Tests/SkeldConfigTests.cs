@@ -361,6 +361,25 @@ public sealed class SkeldConfigTests
         Assert.Empty(ThemeConfigValidator.Validate(roundTripped));
     }
 
+    [Theory]
+    [InlineData("invalid", 0.5f, 0.5f, "mapTintHex")]
+    [InlineData("#CFE4FF", -0.1f, 0.5f, "mapTintStrength")]
+    [InlineData("#CFE4FF", 1.2f, 0.5f, "mapTintStrength")]
+    [InlineData("#CFE4FF", 0.4f, 1.5f, "glowIntensity")]
+    public void Validate_RejectsInvalidAtmosphereSettings(string hex, float strength, float glow, string expectedError)
+    {
+        SkeldThemeConfig config = CreateValidMinimalConfig();
+        config.Atmosphere = new AtmosphereConfig
+        {
+            MapTintHex = hex,
+            MapTintStrength = strength,
+            GlowIntensity = glow
+        };
+
+        IReadOnlyList<string> errors = ThemeConfigValidator.Validate(config);
+        Assert.Contains(errors, e => e.Contains(expectedError, StringComparison.OrdinalIgnoreCase));
+    }
+
     internal static SkeldThemeConfig LoadSkeldConfig()
     {
         string repoRoot = FindRepoRoot();
