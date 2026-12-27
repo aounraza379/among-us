@@ -1,0 +1,65 @@
+using System.Collections.Generic;
+using BepInEx.Logging;
+using UnityEngine;
+
+namespace AmongUsChristmasTheme.Core.SpriteCache
+{
+    /// <summary>
+    /// Read-only runtime sprite/texture cache populated once at plugin startup.
+    /// </summary>
+    public interface ISpriteCache
+    {
+        bool TryGetSprite(string key, float pivotX, float pivotY, out Sprite? sprite);
+        bool TryGetTexture(string key, out Texture2D? texture);
+        IReadOnlyCollection<string> LoadedKeys { get; }
+    }
+}
+
+namespace AmongUsChristmasTheme.Core.AnimationController
+{
+    /// <summary>
+    /// Time.deltaTime-driven prop animation service provided to themes.
+    /// </summary>
+    public interface IAnimationController
+    {
+        int ActiveCount { get; }
+        void RegisterFrameSequence(SpriteRenderer renderer, Sprite[] frames, float fps);
+        void RegisterSway(Transform target, float baseRotationZ, float amplitude, float speed);
+        void RegisterTwinkle(SpriteRenderer renderer, float amplitude, float speed);
+        void Clear();
+    }
+}
+
+namespace AmongUsChristmasTheme.Core.WeatherSystem
+{
+    /// <summary>
+    /// Lightweight capped particle weather system provided to themes.
+    /// </summary>
+    public interface IWeatherSystem
+    {
+        bool IsSnowEnabled { get; }
+        void EnsureInitialized(Texture2D? snowflakeTexture, ManualLogSource? log = null);
+        void SetSnowEnabled(bool enabled);
+        void UpdateCameraFollow();
+    }
+}
+
+namespace AmongUsChristmasTheme.Core.ThemeEngine
+{
+    using AmongUsChristmasTheme.Core.AnimationController;
+    using AmongUsChristmasTheme.Core.SpriteCache;
+    using AmongUsChristmasTheme.Core.WeatherSystem;
+
+    /// <summary>
+    /// Core engine services exposed to <see cref="ITheme"/> implementations.
+    /// </summary>
+    public interface IThemeContext
+    {
+        ISpriteCache Sprites { get; }
+        IAnimationController Animations { get; }
+        IWeatherSystem Weather { get; }
+        ManualLogSource Log { get; }
+        string PluginDirectory { get; }
+        string ThemesRootDirectory { get; }
+    }
+}
