@@ -211,6 +211,19 @@ The `tests/AmongUsChristmasTheme.Tests` suite verifies:
 
 ---
 
+##
+Run Prompt:
+Install and launch the AmongUsChristmasTheme mod for Among Us (Steam + Proton) on this Ubuntu Linux machine:
+
+1. Locate my Among Us Steam installation directory (check ~/.local/share/Steam/steamapps/common/Among Us, ~/.steam/steam/steamapps/common/Among Us, and any Steam libraryfolders.vdf paths). Verify that BepInEx (winhttp.dll and the BepInEx/plugins folder) is already present there; if missing, stop and tell me.
+2. Fetch the latest release zip from my GitHub repo https://github.com/aounraza379/among-us (specifically dist/AmongUsChristmasTheme-v1.0.0.zip from main, or use a local copy in ~/Downloads if I already downloaded it).
+3. Back up any existing BepInEx/plugins/AmongUsChristmasTheme folder if present, then extract AmongUsChristmasTheme-v1.0.0.zip directly into the Among Us root folder so the final layout is:
+   - <Among Us>/BepInEx/plugins/AmongUsChristmasTheme/AmongUsChristmasTheme.dll
+   - <Among Us>/BepInEx/plugins/AmongUsChristmasTheme/themes/christmas/skeld.json
+   - <Among Us>/BepInEx/plugins/AmongUsChristmasTheme/themes/christmas/assets/*.png (13 PNG files)
+4. Verify all 15 files exist and are non-empty, and check Steam's localconfig.vdf to confirm Among Us (AppID 945360) has LaunchOptions containing WINEDLLOVERRIDES="winhttp=n,b" %command% (report if it needs to be set in Steam Properties).
+5. Launch Among Us automatically via Steam (`steam steam://rungameid/945360 &`), then wait a few seconds and check `<Among Us>/BepInEx/LogOutput.log` to confirm `AmongUsChristmasTheme` loaded with 0 errors and preloaded 13 cached textures.
+
 ## License
 
 Licensed under the [MIT License](LICENSE) (2026).
