@@ -13,6 +13,7 @@ TestResults/
 Thumbs.db
 desktop.ini
 
-## Distribution artifacts (keep the v1.0.0 release zip tracked)
+## Distribution artifacts (keep release zips tracked)
 dist/*
 !dist/AmongUsChristmasTheme-v1.0.0.zip
+!dist/AmongUsChristmasTheme-v1.1.0.zip

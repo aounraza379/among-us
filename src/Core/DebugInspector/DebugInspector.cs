@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using AmongUsChristmasTheme.Core.ThemeEngine;
+using AmongUsChristmasTheme.Themes.NewYear2027;
 using Il2CppInterop.Runtime.Attributes;
 using Reactor.Utilities.Attributes;
 using Reactor.Utilities.ImGui;
@@ -8,8 +10,9 @@ using UnityEngine;
 namespace AmongUsChristmasTheme.Core.DebugInspector
 {
     /// <summary>
-    /// F9-toggled in-game Debug Inspector displaying LocalPlayer (x, y, z), current Skeld room,
-    /// active theme/prop/animation counts, and a live reload button for <c>skeld.json</c>.
+    /// F9-toggled in-game Theme Switcher &amp; Debug Inspector displaying LocalPlayer (x, y, z),
+    /// current Skeld room, live theme switching (None / Christmas / Happy New Year 2027),
+    /// active prop/animation counts, scene anchor dumper, and live reload for <c>skeld.json</c>.
     /// </summary>
     [RegisterInIl2Cpp]
     public sealed class DebugInspector : MonoBehaviour
@@ -26,8 +29,8 @@ namespace AmongUsChristmasTheme.Core.DebugInspector
         {
             _themeManager = themeManager ?? throw new ArgumentNullException(nameof(themeManager));
             _window = new DragWindow(
-                new Rect(20f, 20f, 380f, 270f),
-                "Christmas Theme Inspector (F9)",
+                new Rect(20f, 20f, 410f, 340f),
+                "Among Us Theme Switcher & Inspector (F9)",
                 new Action(DrawWindowContents))
             {
                 Enabled = false
@@ -53,6 +56,31 @@ namespace AmongUsChristmasTheme.Core.DebugInspector
         [HideFromIl2Cpp]
         private void DrawWindowContents()
         {
+            // Live Theme Switcher section
+            if (_themeManager is not null)
+            {
+                GUILayout.Label($"Active Theme: {_themeManager.ActiveTheme?.DisplayName ?? "None"} ({_themeManager.ActiveThemeId})");
+                IReadOnlyList<ITheme> themes = _themeManager.RegisteredThemes;
+                if (themes.Count > 0)
+                {
+                    GUILayout.BeginHorizontal();
+                    for (int i = 0; i < themes.Count; i++)
+                    {
+                        ITheme theme = themes[i];
+                        bool isActive = string.Equals(theme.Id, _themeManager.ActiveThemeId, StringComparison.OrdinalIgnoreCase);
+                        string label = isActive ? $"[{theme.DisplayName}]" : theme.DisplayName;
+                        if (GUILayout.Button(label))
+                        {
+                            _themeManager.SwitchTheme(theme.Id);
+                        }
+                    }
+
+                    GUILayout.EndHorizontal();
+                }
+
+                GUILayout.Space(6f);
+            }
+
             PlayerControl? localPlayer = PlayerControl.LocalPlayer;
             if (localPlayer)
             {
@@ -69,16 +97,28 @@ namespace AmongUsChristmasTheme.Core.DebugInspector
             }
 
             GUILayout.Space(6f);
-
-            string themeId = _themeManager?.ActiveThemeId ?? string.Empty;
-            GUILayout.Label($"Active Theme: {(string.IsNullOrEmpty(themeId) ? "none" : themeId)}");
             GUILayout.Label($"Spawned Props: {_themeManager?.SpawnedPropCount ?? 0} | Animations: {_themeManager?.ActiveAnimationCount ?? 0}");
-
             GUILayout.Space(6f);
 
+            GUILayout.BeginHorizontal();
             if (GUILayout.Button("Reload skeld.json"))
             {
                 _themeManager?.ReloadActiveConfig();
+            }
+
+            if (GUILayout.Button("Dump Scene Anchors"))
+            {
+                SceneAnchorResolver.DumpSceneAnchorsToLog(_themeManager?.Context?.Log);
+            }
+
+            GUILayout.EndHorizontal();
+
+            if (GUILayout.Button("Test Party Popper Burst") && _themeManager?.Context != null)
+            {
+                Vector3 burstPos = localPlayer
+                    ? localPlayer.transform.position
+                    : (Camera.main != null ? Camera.main.transform.position : Vector3.zero);
+                _themeManager.Context.Weather.TriggerConfettiBurst(new Vector3(burstPos.x, burstPos.y + 0.3f, 0f), 45);
             }
 
             string status = _themeManager?.LastReloadStatus ?? string.Empty;

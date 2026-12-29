@@ -34,6 +34,7 @@ public sealed class NoRuntimeDiskIoTests
     {
         "SpriteCache.PreloadDirectory",
         "ThemeManager.LoadConfigFromDisk",
+        "ThemeManager.LoadSingleThemeConfigFromDisk",
         "ThemeManager.ReloadActiveConfig",
     };
 
@@ -65,11 +66,19 @@ public sealed class NoRuntimeDiskIoTests
         "ShipStatusAwakePatch",
         "HudManagerPatch",
         "LobbyBehaviourPatch",
+        "MeetingHudPatch",
+        "EndGameManagerPatch",
+        "CompleteTaskPatch",
+        "IntroCutscenePatch",
         "SkeldPropSpawner",
+        "NewYear2027PropSpawner",
+        "SceneAnchorResolver",
         "AnimationController",
         "WeatherSystem",
         "DebugInspector",
         "ChristmasTheme",
+        "NewYear2027Theme",
+        "NoneTheme",
     };
 
     [Fact]

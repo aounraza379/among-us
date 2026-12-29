@@ -104,6 +104,50 @@ public sealed class PropPlacementConfig
 
     [JsonPropertyName("animation")]
     public PropAnimationConfig? Animation { get; set; }
+
+    [JsonPropertyName("anchor")]
+    public PropAnchorConfig? Anchor { get; set; }
+}
+
+/// <summary>
+/// Optional runtime scene-anchor metadata that grounds a prop to real Unity map geometry
+/// (PlainShipRoom bounds, MeetingSpawnCenter, Consoles, Hallway midpoints, or Space Windows)
+/// instead of relying solely on blind world coordinates.
+/// </summary>
+public sealed class PropAnchorConfig
+{
+    [JsonPropertyName("type")]
+    public string Type { get; set; } = "absolute";
+
+    [JsonPropertyName("room")]
+    public string? Room { get; set; }
+
+    [JsonPropertyName("targetRoom")]
+    public string? TargetRoom { get; set; }
+
+    [JsonPropertyName("corner")]
+    public string? Corner { get; set; }
+
+    [JsonPropertyName("normX")]
+    public float NormX { get; set; } = 0.5f;
+
+    [JsonPropertyName("normY")]
+    public float NormY { get; set; } = 0.5f;
+
+    [JsonPropertyName("offsetX")]
+    public float OffsetX { get; set; } = 0f;
+
+    [JsonPropertyName("offsetY")]
+    public float OffsetY { get; set; } = 0f;
+
+    [JsonPropertyName("clearanceRadius")]
+    public float ClearanceRadius { get; set; } = 0.45f;
+
+    [JsonPropertyName("consoleIndex")]
+    public int ConsoleIndex { get; set; } = 0;
+
+    [JsonPropertyName("requireWalkable")]
+    public bool RequireWalkable { get; set; } = false;
 }
 
 /// <summary>
@@ -205,6 +249,26 @@ public static class ThemeConfigValidator
         "frames",
         "sway",
         "twinkle"
+    };
+
+    private static readonly HashSet<string> ValidAnchorTypes = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "absolute",
+        "room_wall_top",
+        "room_corner",
+        "room_floor",
+        "meeting_table",
+        "console",
+        "hallway_midpoint",
+        "space_window"
+    };
+
+    private static readonly HashSet<string> ValidAnchorCorners = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "top_left",
+        "top_right",
+        "bottom_left",
+        "bottom_right"
     };
 
     public static IReadOnlyList<string> Validate(SkeldThemeConfig? config)
@@ -347,6 +411,11 @@ public static class ThemeConfigValidator
             {
                 ValidateAnimation(prop.Animation, label, errors);
             }
+
+            if (prop.Anchor is not null)
+            {
+                ValidateAnchor(prop.Anchor, label, errors);
+            }
         }
 
         return errors;
@@ -405,6 +474,48 @@ public static class ThemeConfigValidator
             {
                 errors.Add($"{label} 'twinkle' animation must have finite amplitude in [0, 1] (got {animation.Amplitude}).");
             }
+        }
+    }
+
+    private static void ValidateAnchor(PropAnchorConfig anchor, string label, List<string> errors)
+    {
+        if (string.IsNullOrWhiteSpace(anchor.Type) || !ValidAnchorTypes.Contains(anchor.Type))
+        {
+            errors.Add($"{label} has invalid anchor type '{anchor.Type}'.");
+            return;
+        }
+
+        if (!float.IsFinite(anchor.NormX) || anchor.NormX < 0f || anchor.NormX > 1f)
+        {
+            errors.Add($"{label} anchor has invalid normX {anchor.NormX}. Require finite value in [0, 1].");
+        }
+
+        if (!float.IsFinite(anchor.NormY) || anchor.NormY < 0f || anchor.NormY > 1f)
+        {
+            errors.Add($"{label} anchor has invalid normY {anchor.NormY}. Require finite value in [0, 1].");
+        }
+
+        if (!float.IsFinite(anchor.OffsetX) || !float.IsFinite(anchor.OffsetY))
+        {
+            errors.Add($"{label} anchor has non-finite offset ({anchor.OffsetX}, {anchor.OffsetY}).");
+        }
+
+        if (!float.IsFinite(anchor.ClearanceRadius) || anchor.ClearanceRadius < 0f || anchor.ClearanceRadius > 3f)
+        {
+            errors.Add($"{label} anchor has invalid clearanceRadius {anchor.ClearanceRadius}. Require finite value in [0, 3].");
+        }
+
+        if (string.Equals(anchor.Type, "room_corner", StringComparison.OrdinalIgnoreCase) &&
+            !string.IsNullOrWhiteSpace(anchor.Corner) &&
+            !ValidAnchorCorners.Contains(anchor.Corner))
+        {
+            errors.Add($"{label} anchor has invalid corner '{anchor.Corner}'. Expected top_left, top_right, bottom_left, or bottom_right.");
+        }
+
+        if (string.Equals(anchor.Type, "hallway_midpoint", StringComparison.OrdinalIgnoreCase) &&
+            string.IsNullOrWhiteSpace(anchor.TargetRoom))
+        {
+            errors.Add($"{label} 'hallway_midpoint' anchor requires a non-empty targetRoom.");
         }
     }
 }

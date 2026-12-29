@@ -10,12 +10,14 @@ using UnityEngine;
 namespace AmongUsChristmasTheme.Core.ThemeEngine
 {
     /// <summary>
-    /// Coordinates theme registration, startup asset/config loading, scene hook dispatch,
-    /// spawned GameObject lifecycle tracking, and explicit user-triggered config reloads.
+    /// Coordinates theme registration, startup asset/config loading, live theme switching,
+    /// scene hook dispatch, spawned GameObject lifecycle tracking, and explicit config reloads.
     /// </summary>
     public sealed class ThemeManager
     {
         private readonly Dictionary<string, ITheme> _themes = new(StringComparer.OrdinalIgnoreCase);
+        private readonly List<ITheme> _orderedThemes = new();
+        private readonly Dictionary<string, SkeldThemeConfig> _configsByTheme = new(StringComparer.OrdinalIgnoreCase);
         private readonly List<GameObject> _spawnedRoots = new();
         private readonly ISpriteCache _spriteCache;
         private readonly IAnimationController _animations;
@@ -25,6 +27,7 @@ namespace AmongUsChristmasTheme.Core.ThemeEngine
         private string _pluginDirectory = string.Empty;
         private string _themesRootDirectory = string.Empty;
         private IThemeContext? _context;
+        private Action<string>? _onThemeChanged;
 
         public ThemeManager(
             ISpriteCache spriteCache,
@@ -38,7 +41,11 @@ namespace AmongUsChristmasTheme.Core.ThemeEngine
 
         public ITheme? ActiveTheme { get; private set; }
         public string ActiveThemeId => ActiveTheme?.Id ?? string.Empty;
-        public SkeldThemeConfig? CurrentConfig { get; private set; }
+        public IReadOnlyList<ITheme> RegisteredThemes => _orderedThemes;
+        public SkeldThemeConfig? CurrentConfig =>
+            !string.IsNullOrWhiteSpace(ActiveThemeId) && _configsByTheme.TryGetValue(ActiveThemeId, out SkeldThemeConfig? cfg)
+                ? cfg
+                : null;
         public int SpawnedPropCount { get; set; }
         public int ActiveAnimationCount => _animations.ActiveCount;
         public string LastReloadStatus { get; private set; } = "Not loaded";
@@ -46,6 +53,11 @@ namespace AmongUsChristmasTheme.Core.ThemeEngine
         public string ThemesRootDirectory => _themesRootDirectory;
 
         public IThemeContext? Context => _context;
+
+        public void SetThemeChangedCallback(Action<string>? callback)
+        {
+            _onThemeChanged = callback;
+        }
 
         public void RegisterTheme(ITheme theme)
         {
@@ -57,6 +69,11 @@ namespace AmongUsChristmasTheme.Core.ThemeEngine
             if (string.IsNullOrWhiteSpace(theme.Id))
             {
                 throw new ArgumentException("Theme Id must be non-empty.", nameof(theme));
+            }
+
+            if (!_themes.ContainsKey(theme.Id))
+            {
+                _orderedThemes.Add(theme);
             }
 
             _themes[theme.Id] = theme;
@@ -84,6 +101,9 @@ namespace AmongUsChristmasTheme.Core.ThemeEngine
 
             DestroyTrackedRoots();
             _animations.Clear();
+            _weather.SetSnowEnabled(false);
+            _weather.SetNewYearEffectsEnabled(false);
+            _weather.ClearFireworkAnchors();
 
             ActiveTheme = nextTheme;
 
@@ -104,8 +124,39 @@ namespace AmongUsChristmasTheme.Core.ThemeEngine
         }
 
         /// <summary>
-        /// Runs once during <c>BasePlugin.Load()</c>: resolves paths, loads <c>skeld.json</c>
-        /// from disk once, and preloads startup PNG textures into <see cref="SpriteCache.SpriteCache"/>.
+        /// Switches the active theme live in-game with zero disk I/O (using startup-preloaded
+        /// sprites and configs), persists the selection via callback, and re-applies to any live scene.
+        /// </summary>
+        public bool SwitchTheme(string themeId)
+        {
+            if (string.Equals(ActiveThemeId, themeId, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+
+            if (!ActivateTheme(themeId))
+            {
+                return false;
+            }
+
+            try
+            {
+                _onThemeChanged?.Invoke(ActiveThemeId);
+            }
+            catch (Exception ex)
+            {
+                _log?.LogWarning($"ThemeManager failed persisting active theme '{ActiveThemeId}': {ex.Message}");
+            }
+
+            ReapplyToActiveScenes();
+            LastReloadStatus = $"Switched to '{ActiveTheme?.DisplayName ?? ActiveThemeId}' at {DateTime.Now:HH:mm:ss}";
+            _log?.LogInfo($"ThemeManager switched active theme to '{ActiveThemeId}'.");
+            return true;
+        }
+
+        /// <summary>
+        /// Runs once during <c>BasePlugin.Load()</c>: resolves paths, preloads all themes'
+        /// <c>skeld.json</c> configs from disk once, and preloads startup PNG textures into <see cref="SpriteCache.SpriteCache"/>.
         /// </summary>
         public void InitializeStartup(string pluginDirectory, string themesRootDirectory, ManualLogSource log)
         {
@@ -124,8 +175,13 @@ namespace AmongUsChristmasTheme.Core.ThemeEngine
             {
                 if (_themes.Count > 0)
                 {
-                    foreach (ITheme theme in _themes.Values)
+                    foreach (ITheme theme in _orderedThemes)
                     {
+                        if (string.IsNullOrWhiteSpace(theme.AssetDirectory))
+                        {
+                            continue;
+                        }
+
                         string assetDir = CombineRelativePath(_themesRootDirectory, theme.AssetDirectory);
                         concreteCache.PreloadDirectory(assetDir, log);
                     }
@@ -249,9 +305,77 @@ namespace AmongUsChristmasTheme.Core.ThemeEngine
             }
         }
 
+        public void HandleMeetingStart(MeetingHud meetingHud)
+        {
+            if (!meetingHud || ActiveTheme is null || _context is null)
+            {
+                return;
+            }
+
+            try
+            {
+                ActiveTheme.OnMeetingStart(meetingHud, _context);
+            }
+            catch (Exception ex)
+            {
+                _log?.LogError($"Error in {ActiveTheme.Id}.OnMeetingStart: {ex}");
+            }
+        }
+
+        public void HandleEndGameStart(EndGameManager endGameManager)
+        {
+            if (!endGameManager || ActiveTheme is null || _context is null)
+            {
+                return;
+            }
+
+            try
+            {
+                ActiveTheme.OnEndGameStart(endGameManager, _context);
+            }
+            catch (Exception ex)
+            {
+                _log?.LogError($"Error in {ActiveTheme.Id}.OnEndGameStart: {ex}");
+            }
+        }
+
+        public void HandleTaskCompleted(PlayerControl player)
+        {
+            if (!player || ActiveTheme is null || _context is null)
+            {
+                return;
+            }
+
+            try
+            {
+                ActiveTheme.OnTaskCompleted(player, _context);
+            }
+            catch (Exception ex)
+            {
+                _log?.LogError($"Error in {ActiveTheme.Id}.OnTaskCompleted: {ex}");
+            }
+        }
+
+        public void HandleGameStarted(IntroCutscene introCutscene)
+        {
+            if (!introCutscene || ActiveTheme is null || _context is null)
+            {
+                return;
+            }
+
+            try
+            {
+                ActiveTheme.OnGameStarted(introCutscene, _context);
+            }
+            catch (Exception ex)
+            {
+                _log?.LogError($"Error in {ActiveTheme.Id}.OnGameStarted: {ex}");
+            }
+        }
+
         /// <summary>
-        /// Reads and validates <c>skeld.json</c> from disk. Allowed only during startup and
-        /// explicit user-triggered reload from the Debug Inspector.
+        /// Reads and validates <c>skeld.json</c> configs from disk for registered themes.
+        /// Allowed only during startup and explicit user-triggered reload from the Debug Inspector.
         /// </summary>
         public bool LoadConfigFromDisk()
         {
@@ -289,13 +413,61 @@ namespace AmongUsChristmasTheme.Core.ThemeEngine
                 }
             }
 
-            string themeFolder = !string.IsNullOrWhiteSpace(ActiveThemeId) ? ActiveThemeId : "christmas";
+            if (_orderedThemes.Count == 0)
+            {
+                return LoadSingleThemeConfigFromDisk("christmas");
+            }
+
+            bool activeLoaded = ActiveTheme is not null && !ActiveTheme.UsesSkeldConfig;
+            int loadedThemeCount = 0;
+
+            for (int i = 0; i < _orderedThemes.Count; i++)
+            {
+                ITheme theme = _orderedThemes[i];
+                if (!theme.UsesSkeldConfig)
+                {
+                    continue;
+                }
+
+                bool ok = LoadSingleThemeConfigFromDisk(theme.Id);
+                if (ok)
+                {
+                    loadedThemeCount++;
+                    if (string.Equals(theme.Id, ActiveThemeId, StringComparison.OrdinalIgnoreCase))
+                    {
+                        activeLoaded = true;
+                    }
+                }
+            }
+
+            if (ActiveTheme is not null && !ActiveTheme.UsesSkeldConfig)
+            {
+                LastReloadStatus = $"Active theme '{ActiveTheme.DisplayName}' uses no map config";
+                return true;
+            }
+
+            if (activeLoaded && CurrentConfig is not null)
+            {
+                LastReloadStatus = $"Loaded {CurrentConfig.Props.Count} props ({loadedThemeCount} theme config(s))";
+                return true;
+            }
+
+            return loadedThemeCount > 0;
+        }
+
+        private bool LoadSingleThemeConfigFromDisk(string themeFolder)
+        {
             string configPath = System.IO.Path.Combine(_themesRootDirectory, themeFolder, "skeld.json");
 
             if (!System.IO.File.Exists(configPath))
             {
-                LastReloadStatus = $"Config not found: {configPath}";
-                _log?.LogWarning($"ThemeManager: {LastReloadStatus}");
+                string msg = $"Config not found: {configPath}";
+                if (string.Equals(themeFolder, ActiveThemeId, StringComparison.OrdinalIgnoreCase))
+                {
+                    LastReloadStatus = msg;
+                }
+
+                _log?.LogWarning($"ThemeManager: {msg}");
                 return false;
             }
 
@@ -306,29 +478,43 @@ namespace AmongUsChristmasTheme.Core.ThemeEngine
             }
             catch (Exception ex)
             {
-                LastReloadStatus = $"Read error: {ex.Message}";
+                string msg = $"Read error: {ex.Message}";
+                if (string.Equals(themeFolder, ActiveThemeId, StringComparison.OrdinalIgnoreCase))
+                {
+                    LastReloadStatus = msg;
+                }
+
                 _log?.LogError($"ThemeManager failed reading '{configPath}': {ex}");
                 return false;
             }
 
             if (!ThemeConfigSerializer.TryDeserialize(json, out SkeldThemeConfig? parsed, out string? parseError) || parsed is null)
             {
-                LastReloadStatus = $"JSON parse error: {parseError ?? "Unknown error"}";
-                _log?.LogError($"ThemeManager failed parsing '{configPath}': {LastReloadStatus}");
+                string msg = $"JSON parse error: {parseError ?? "Unknown error"}";
+                if (string.Equals(themeFolder, ActiveThemeId, StringComparison.OrdinalIgnoreCase))
+                {
+                    LastReloadStatus = msg;
+                }
+
+                _log?.LogError($"ThemeManager failed parsing '{configPath}': {msg}");
                 return false;
             }
 
             IReadOnlyList<string> validationErrors = ThemeConfigValidator.Validate(parsed);
             if (validationErrors.Count > 0)
             {
-                LastReloadStatus = $"Validation failed ({validationErrors.Count} error(s)): {validationErrors[0]}";
+                string msg = $"Validation failed ({validationErrors.Count} error(s)): {validationErrors[0]}";
+                if (string.Equals(themeFolder, ActiveThemeId, StringComparison.OrdinalIgnoreCase))
+                {
+                    LastReloadStatus = msg;
+                }
+
                 _log?.LogError($"ThemeManager validation failed for '{configPath}': {string.Join("; ", validationErrors)}");
                 return false;
             }
 
-            CurrentConfig = parsed;
-            LastReloadStatus = $"Loaded {parsed.Props.Count} props from skeld.json";
-            _log?.LogInfo($"ThemeManager loaded {parsed.Props.Count} prop(s) from '{configPath}'.");
+            _configsByTheme[themeFolder] = parsed;
+            _log?.LogInfo($"ThemeManager loaded {parsed.Props.Count} prop(s) for '{themeFolder}' from '{configPath}'.");
             return true;
         }
 
@@ -338,13 +524,20 @@ namespace AmongUsChristmasTheme.Core.ThemeEngine
         /// </summary>
         public bool ReloadActiveConfig()
         {
-            if (!LoadConfigFromDisk())
+            if (ActiveTheme is not null && !ActiveTheme.UsesSkeldConfig)
+            {
+                LastReloadStatus = $"Theme '{ActiveTheme.DisplayName}' has no skeld.json";
+                return true;
+            }
+
+            if (!LoadSingleThemeConfigFromDisk(ActiveThemeId))
             {
                 return false;
             }
 
             DestroyTrackedRoots();
             _animations.Clear();
+            _weather.ClearFireworkAnchors();
 
             if (ActiveTheme is not null && _context is not null)
             {
@@ -358,6 +551,13 @@ namespace AmongUsChristmasTheme.Core.ThemeEngine
                 }
             }
 
+            ReapplyToActiveScenes();
+            LastReloadStatus = $"Reloaded {CurrentConfig?.Props.Count ?? 0} props at {DateTime.Now:HH:mm:ss}";
+            return true;
+        }
+
+        private void ReapplyToActiveScenes()
+        {
             if (ShipStatus.Instance != null)
             {
                 HandleShipAwake(ShipStatus.Instance);
@@ -373,8 +573,10 @@ namespace AmongUsChristmasTheme.Core.ThemeEngine
                 HandleHudStart(DestroyableSingleton<HudManager>.Instance);
             }
 
-            LastReloadStatus = $"Reloaded {CurrentConfig?.Props.Count ?? 0} props at {DateTime.Now:HH:mm:ss}";
-            return true;
+            if (MeetingHud.Instance != null)
+            {
+                HandleMeetingStart(MeetingHud.Instance);
+            }
         }
 
         private void PruneDestroyedRoots()

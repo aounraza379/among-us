@@ -33,13 +33,19 @@ namespace AmongUsChristmasTheme.Core.AnimationController
 namespace AmongUsChristmasTheme.Core.WeatherSystem
 {
     /// <summary>
-    /// Lightweight capped particle weather system provided to themes.
+    /// Lightweight capped particle weather and celebratory VFX system provided to themes.
     /// </summary>
     public interface IWeatherSystem
     {
         bool IsSnowEnabled { get; }
+        bool IsNewYearEffectsEnabled { get; }
         void EnsureInitialized(Texture2D? snowflakeTexture, ManualLogSource? log = null);
         void SetSnowEnabled(bool enabled);
+        void EnsureNewYearInitialized(Texture2D? confettiTexture, Texture2D? sparkleTexture, ManualLogSource? log = null);
+        void SetNewYearEffectsEnabled(bool enabled);
+        void TriggerConfettiBurst(Vector3 worldPosition, int count = 42);
+        void RegisterFireworkAnchor(Vector3 worldPosition);
+        void ClearFireworkAnchors();
         void UpdateCameraFollow();
     }
 }

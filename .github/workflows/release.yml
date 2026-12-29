@@ -50,7 +50,7 @@ jobs:
             VERSION="${GITHUB_REF_NAME}"
           else
             SHORT_SHA="${GITHUB_SHA::7}"
-            VERSION="v1.0.0-ci-${SHORT_SHA}"
+            VERSION="v1.1.0-ci-${SHORT_SHA}"
           fi
           echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
           echo "Resolved release version: ${VERSION}"
@@ -65,10 +65,13 @@ jobs:
           STAGE_DIR="$(mktemp -d)"
           PLUGIN_OUT="${STAGE_DIR}/BepInEx/plugins/AmongUsChristmasTheme"
           mkdir -p "${PLUGIN_OUT}/themes/christmas/assets"
+          mkdir -p "${PLUGIN_OUT}/themes/newyear2027/assets"
 
           cp "bin/Release/net6.0/AmongUsChristmasTheme.dll" "${PLUGIN_OUT}/AmongUsChristmasTheme.dll"
           cp "bin/Release/net6.0/themes/christmas/skeld.json" "${PLUGIN_OUT}/themes/christmas/skeld.json"
           cp bin/Release/net6.0/themes/christmas/assets/*.png "${PLUGIN_OUT}/themes/christmas/assets/"
+          cp "bin/Release/net6.0/themes/newyear2027/skeld.json" "${PLUGIN_OUT}/themes/newyear2027/skeld.json"
+          cp bin/Release/net6.0/themes/newyear2027/assets/*.png "${PLUGIN_OUT}/themes/newyear2027/assets/"
 
           mkdir -p dist
 
@@ -134,6 +137,23 @@ jobs:
               "BepInEx/plugins/AmongUsChristmasTheme/themes/christmas/assets/snowdrift.png",
               "BepInEx/plugins/AmongUsChristmasTheme/themes/christmas/assets/icicles.png",
               "BepInEx/plugins/AmongUsChristmasTheme/themes/christmas/assets/snowflake.png",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/newyear2027/skeld.json",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/newyear2027/assets/ny2027_banner.png",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/newyear2027/assets/ny2027_marquee_2027.png",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/newyear2027/assets/ny2027_disco_ball_0.png",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/newyear2027/assets/ny2027_disco_ball_1.png",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/newyear2027/assets/ny2027_vip_carpet.png",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/newyear2027/assets/ny2027_balloons.png",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/newyear2027/assets/ny2027_string_lights_0.png",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/newyear2027/assets/ny2027_string_lights_1.png",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/newyear2027/assets/ny2027_string_lights_2.png",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/newyear2027/assets/ny2027_firework_crates.png",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/newyear2027/assets/ny2027_party_barrel.png",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/newyear2027/assets/ny2027_wall_plaque.png",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/newyear2027/assets/ny2027_star_decal.png",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/newyear2027/assets/ny2027_confetti.png",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/newyear2027/assets/ny2027_sparkle.png",
+              "BepInEx/plugins/AmongUsChristmasTheme/themes/newyear2027/assets/ny2027_midnight_grade.png",
           }
 
           for path in zips:
