@@ -19,9 +19,6 @@ public sealed class SkeldThemeConfig
     [JsonPropertyName("map")]
     public string Map { get; set; } = "Skeld";
 
-    [JsonPropertyName("atmosphere")]
-    public AtmosphereConfig? Atmosphere { get; set; }
-
     [JsonPropertyName("rooms")]
     public Dictionary<string, RoomBoundsConfig> Rooms { get; set; } = new();
 
@@ -107,33 +104,6 @@ public sealed class PropPlacementConfig
 
     [JsonPropertyName("animation")]
     public PropAnimationConfig? Animation { get; set; }
-
-    [JsonPropertyName("castShadow")]
-    public bool? CastShadow { get; set; }
-
-    [JsonPropertyName("emitGlow")]
-    public bool? EmitGlow { get; set; }
-}
-
-/// <summary>
-/// Optional 2D atmosphere settings (map color grading tint, contact shadows, warm light halos).
-/// </summary>
-public sealed class AtmosphereConfig
-{
-    [JsonPropertyName("mapTintHex")]
-    public string MapTintHex { get; set; } = "#CFE4FF";
-
-    [JsonPropertyName("mapTintStrength")]
-    public float MapTintStrength { get; set; } = 0.42f;
-
-    [JsonPropertyName("enableContactShadows")]
-    public bool EnableContactShadows { get; set; } = true;
-
-    [JsonPropertyName("enableWarmGlows")]
-    public bool EnableWarmGlows { get; set; } = true;
-
-    [JsonPropertyName("glowIntensity")]
-    public float GlowIntensity { get; set; } = 0.78f;
 }
 
 /// <summary>
@@ -302,11 +272,6 @@ public static class ThemeConfigValidator
             return errors;
         }
 
-        if (config.Atmosphere is not null)
-        {
-            ValidateAtmosphere(config.Atmosphere, errors);
-        }
-
         var seenIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         for (int i = 0; i < config.Props.Count; i++)
         {
@@ -441,43 +406,5 @@ public static class ThemeConfigValidator
                 errors.Add($"{label} 'twinkle' animation must have finite amplitude in [0, 1] (got {animation.Amplitude}).");
             }
         }
-    }
-
-    private static void ValidateAtmosphere(AtmosphereConfig atmosphere, List<string> errors)
-    {
-        if (string.IsNullOrWhiteSpace(atmosphere.MapTintHex) || !IsValidHexColor(atmosphere.MapTintHex))
-        {
-            errors.Add($"atmosphere.mapTintHex '{atmosphere.MapTintHex}' must be a valid #RRGGBB hex color.");
-        }
-
-        if (!float.IsFinite(atmosphere.MapTintStrength) || atmosphere.MapTintStrength < 0f || atmosphere.MapTintStrength > 1f)
-        {
-            errors.Add($"atmosphere.mapTintStrength must be finite in [0, 1] (got {atmosphere.MapTintStrength}).");
-        }
-
-        if (!float.IsFinite(atmosphere.GlowIntensity) || atmosphere.GlowIntensity < 0f || atmosphere.GlowIntensity > 1f)
-        {
-            errors.Add($"atmosphere.glowIntensity must be finite in [0, 1] (got {atmosphere.GlowIntensity}).");
-        }
-    }
-
-    public static bool IsValidHexColor(string hex)
-    {
-        if (string.IsNullOrWhiteSpace(hex) || hex.Length != 7 || hex[0] != '#')
-        {
-            return false;
-        }
-
-        for (int i = 1; i < 7; i++)
-        {
-            char c = hex[i];
-            bool isHex = (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F');
-            if (!isHex)
-            {
-                return false;
-            }
-        }
-
-        return true;
     }
 }

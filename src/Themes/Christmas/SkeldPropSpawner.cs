@@ -13,8 +13,6 @@ public static class SkeldPropSpawner
 {
     public const string SkeldRootName = "ChristmasTheme_Props";
     public const string LobbyRootName = "ChristmasTheme_LobbyProps";
-    private const string GroundShadowSpriteKey = "ground_shadow.png";
-    private const string WarmGlowSpriteKey = "warm_glow.png";
 
     private static readonly string[] StringLightFrames =
     {
@@ -47,9 +45,6 @@ public static class SkeldPropSpawner
         root.transform.SetParent(shipStatus.transform, false);
         themeManager.TrackSpawnedRoot(root);
 
-        AtmosphereConfig atmosphere = config.Atmosphere ?? new AtmosphereConfig();
-        MapAtmosphereController.ApplyMapTint(shipStatus.transform, atmosphere, SkeldRootName, context.Log);
-
         int spawnedCount = 0;
         for (int i = 0; i < config.Props.Count; i++)
         {
@@ -59,7 +54,7 @@ public static class SkeldPropSpawner
                 continue;
             }
 
-            if (SpawnSingleProp(root.transform, prop, atmosphere, context))
+            if (SpawnSingleProp(root.transform, prop, context))
             {
                 spawnedCount++;
             }
@@ -85,9 +80,6 @@ public static class SkeldPropSpawner
         root.transform.SetParent(lobby.transform, false);
         themeManager.TrackSpawnedRoot(root);
 
-        AtmosphereConfig atmosphere = themeManager.CurrentConfig?.Atmosphere ?? new AtmosphereConfig();
-        MapAtmosphereController.ApplyMapTint(lobby.transform, atmosphere, LobbyRootName, context.Log);
-
         int spawnedCount = 0;
 
         spawnedCount += SpawnSingleProp(root.transform, new PropPlacementConfig
@@ -109,7 +101,7 @@ public static class SkeldPropSpawner
                 Amplitude = 1.5f,
                 Speed = 1.5f
             }
-        }, atmosphere, context) ? 1 : 0;
+        }, context) ? 1 : 0;
 
         spawnedCount += SpawnSingleProp(root.transform, new PropPlacementConfig
         {
@@ -130,7 +122,7 @@ public static class SkeldPropSpawner
                 Amplitude = 1.8f,
                 Speed = 1.4f
             }
-        }, atmosphere, context) ? 1 : 0;
+        }, context) ? 1 : 0;
 
         spawnedCount += SpawnSingleProp(root.transform, new PropPlacementConfig
         {
@@ -151,7 +143,7 @@ public static class SkeldPropSpawner
                 Frames = new List<string>(StringLightFrames),
                 Fps = 2.5f
             }
-        }, atmosphere, context) ? 1 : 0;
+        }, context) ? 1 : 0;
 
         spawnedCount += SpawnSingleProp(root.transform, new PropPlacementConfig
         {
@@ -166,7 +158,7 @@ public static class SkeldPropSpawner
             SortingOrderOffset = 0,
             PivotX = 0.5f,
             PivotY = 0.2f
-        }, atmosphere, context) ? 1 : 0;
+        }, context) ? 1 : 0;
 
         spawnedCount += SpawnSingleProp(root.transform, new PropPlacementConfig
         {
@@ -181,7 +173,7 @@ public static class SkeldPropSpawner
             SortingOrderOffset = 0,
             PivotX = 0.5f,
             PivotY = 0.5f
-        }, atmosphere, context) ? 1 : 0;
+        }, context) ? 1 : 0;
 
         themeManager.SpawnedPropCount = spawnedCount;
         context.Log.LogInfo($"SkeldPropSpawner spawned {spawnedCount} Christmas prop(s) in Dropship Lobby.");
@@ -209,11 +201,7 @@ public static class SkeldPropSpawner
         return resolved.ToArray();
     }
 
-    private static bool SpawnSingleProp(
-        Transform parent,
-        PropPlacementConfig prop,
-        AtmosphereConfig atmosphere,
-        IThemeContext context)
+    private static bool SpawnSingleProp(Transform parent, PropPlacementConfig prop, IThemeContext context)
     {
         if (!DepthSortUtility.TryParseLayer(prop.Layer, out PropLayer layer))
         {
@@ -238,75 +226,8 @@ public static class SkeldPropSpawner
         renderer.sprite = sprite;
         renderer.sortingOrder = DepthSortUtility.CalculateSortingOrder(layer, prop.SortingOrderOffset);
 
-        AttachContactShadowIfNeeded(propGo.transform, prop, layer, atmosphere, context);
-        AttachWarmGlowIfNeeded(propGo.transform, prop, renderer.sortingOrder, atmosphere, context);
-
         RegisterPropAnimation(propGo.transform, renderer, prop, context);
         return true;
-    }
-
-    private static void AttachContactShadowIfNeeded(
-        Transform propTransform,
-        PropPlacementConfig prop,
-        PropLayer layer,
-        AtmosphereConfig atmosphere,
-        IThemeContext context)
-    {
-        bool shouldCast = prop.CastShadow ?? (atmosphere.EnableContactShadows && layer == PropLayer.YSort);
-        if (!shouldCast)
-        {
-            return;
-        }
-
-        if (!context.Sprites.TryGetSprite(GroundShadowSpriteKey, 0.5f, 0.5f, out Sprite? shadowSprite) || shadowSprite == null)
-        {
-            return;
-        }
-
-        var shadowGo = new GameObject($"{prop.Id}_Shadow");
-        shadowGo.transform.SetParent(propTransform, false);
-        bool isTree = prop.Sprite.Contains("tree", StringComparison.OrdinalIgnoreCase);
-        shadowGo.transform.localPosition = new Vector3(0f, isTree ? -0.05f : -0.04f, 0.002f);
-        shadowGo.transform.localScale = isTree ? new Vector3(1.55f, 0.9f, 1f) : new Vector3(1.05f, 0.72f, 1f);
-
-        SpriteRenderer shadowRenderer = shadowGo.AddComponent<SpriteRenderer>();
-        shadowRenderer.sprite = shadowSprite;
-        shadowRenderer.sortingOrder = DepthSortUtility.CalculateSortingOrder(PropLayer.Background, 1);
-    }
-
-    private static void AttachWarmGlowIfNeeded(
-        Transform propTransform,
-        PropPlacementConfig prop,
-        int parentSortingOrder,
-        AtmosphereConfig atmosphere,
-        IThemeContext context)
-    {
-        bool defaultGlow = prop.Sprite.Contains("tree", StringComparison.OrdinalIgnoreCase)
-            || prop.Sprite.Contains("string_lights", StringComparison.OrdinalIgnoreCase);
-        bool shouldGlow = prop.EmitGlow ?? (atmosphere.EnableWarmGlows && defaultGlow);
-        if (!shouldGlow)
-        {
-            return;
-        }
-
-        if (!context.Sprites.TryGetSprite(WarmGlowSpriteKey, 0.5f, 0.5f, out Sprite? glowSprite) || glowSprite == null)
-        {
-            return;
-        }
-
-        var glowGo = new GameObject($"{prop.Id}_Glow");
-        glowGo.transform.SetParent(propTransform, false);
-        bool isTree = prop.Sprite.Contains("tree", StringComparison.OrdinalIgnoreCase);
-        glowGo.transform.localPosition = new Vector3(0f, isTree ? 0.95f : -0.08f, 0.004f);
-        glowGo.transform.localScale = isTree ? new Vector3(2.4f, 2.4f, 1f) : new Vector3(2.2f, 1.35f, 1f);
-
-        SpriteRenderer glowRenderer = glowGo.AddComponent<SpriteRenderer>();
-        glowRenderer.sprite = glowSprite;
-        glowRenderer.sortingOrder = parentSortingOrder - 1;
-        float alpha = float.IsFinite(atmosphere.GlowIntensity) ? Mathf.Clamp01(atmosphere.GlowIntensity) : 0.75f;
-        glowRenderer.color = new Color(1f, 0.94f, 0.76f, alpha);
-
-        context.Animations.RegisterTwinkle(glowRenderer, 0.14f, 1.4f);
     }
 
     private static void RegisterPropAnimation(
