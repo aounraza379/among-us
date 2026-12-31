@@ -156,6 +156,8 @@ public sealed class NewYear2027Theme : ITheme
             {
                 context.Animations.RegisterFrameSequence(lightsRenderer, frames, 2.4f);
             }
+
+            context.Animations.RegisterLuminous(lightsRenderer);
         }
 
         if (context.Sprites.TryGetSprite(MarqueeSpriteKey, 0.5f, 0.5f, out Sprite? marqueeSprite) && marqueeSprite != null)
@@ -173,6 +175,7 @@ public sealed class NewYear2027Theme : ITheme
             badgeRenderer.sortingOrder = 3;
 
             context.Animations.RegisterTwinkle(badgeRenderer, 0.10f, 2.0f);
+            context.Animations.RegisterLuminous(badgeRenderer);
         }
     }
 

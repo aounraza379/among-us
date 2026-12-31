@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using AmongUsChristmasTheme.Core.ThemeEngine;
 using Il2CppInterop.Runtime.Attributes;
 using Reactor.Utilities.Attributes;
 using UnityEngine;
@@ -7,7 +8,8 @@ using UnityEngine;
 namespace AmongUsChristmasTheme.Core.AnimationController
 {
     /// <summary>
-    /// Time.deltaTime-driven prop animation component supporting frame sequences, sway, and twinkle.
+    /// Time.deltaTime-driven prop animation component supporting frame sequences, sway, twinkle,
+    /// and sabotage-reactive luminous glow boost.
     /// Automatically prunes destroyed Unity targets with zero per-frame managed allocations.
     /// </summary>
     [RegisterInIl2Cpp]
@@ -16,7 +18,11 @@ namespace AmongUsChristmasTheme.Core.AnimationController
         private readonly List<FrameAnimationEntry> _frameAnimations = new();
         private readonly List<SwayAnimationEntry> _swayAnimations = new();
         private readonly List<TwinkleAnimationEntry> _twinkleAnimations = new();
+        private readonly List<LuminousEntry> _luminousRenderers = new();
         private Action? _cameraFollowCallback;
+        private bool _sabotageLightsActive;
+        private bool _luminousNeedsRestore;
+        private float _luminousElapsed;
 
         public AnimationController(IntPtr ptr) : base(ptr)
         {
@@ -89,11 +95,40 @@ namespace AmongUsChristmasTheme.Core.AnimationController
         }
 
         [HideFromIl2Cpp]
+        public void RegisterLuminous(SpriteRenderer renderer)
+        {
+            if (!renderer)
+            {
+                return;
+            }
+
+            _luminousRenderers.Add(new LuminousEntry
+            {
+                Renderer = renderer,
+                BaseColor = renderer.color,
+                PhaseOffset = _luminousRenderers.Count * 0.45f
+            });
+        }
+
+        [HideFromIl2Cpp]
+        public void SetSabotageLightsActive(bool active)
+        {
+            if (_sabotageLightsActive && !active)
+            {
+                _luminousNeedsRestore = true;
+            }
+
+            _sabotageLightsActive = active;
+        }
+
+        [HideFromIl2Cpp]
         public void Clear()
         {
             _frameAnimations.Clear();
             _swayAnimations.Clear();
             _twinkleAnimations.Clear();
+            _luminousRenderers.Clear();
+            _luminousNeedsRestore = false;
         }
 
         private void Update()
@@ -109,6 +144,7 @@ namespace AmongUsChristmasTheme.Core.AnimationController
             UpdateFrameAnimations(dt);
             UpdateSwayAnimations(dt);
             UpdateTwinkleAnimations(dt);
+            UpdateLuminousGlow(dt);
         }
 
         [HideFromIl2Cpp]
@@ -182,6 +218,51 @@ namespace AmongUsChristmasTheme.Core.AnimationController
         }
 
         [HideFromIl2Cpp]
+        private void UpdateLuminousGlow(float dt)
+        {
+            if (!_sabotageLightsActive && !_luminousNeedsRestore)
+            {
+                return;
+            }
+
+            _luminousElapsed += dt;
+
+            for (int i = _luminousRenderers.Count - 1; i >= 0; i--)
+            {
+                LuminousEntry entry = _luminousRenderers[i];
+                if (!entry.Renderer)
+                {
+                    SwapRemove(_luminousRenderers, i);
+                    continue;
+                }
+
+                Color current = entry.Renderer.color;
+                if (_sabotageLightsActive)
+                {
+                    float boost = MidnightCountdownState.CalculateLightsBoostMultiplier(_luminousElapsed + entry.PhaseOffset, true);
+                    entry.Renderer.color = new Color(
+                        entry.BaseColor.r * boost,
+                        entry.BaseColor.g * boost,
+                        entry.BaseColor.b * (boost * 0.96f),
+                        current.a);
+                }
+                else
+                {
+                    entry.Renderer.color = new Color(
+                        entry.BaseColor.r,
+                        entry.BaseColor.g,
+                        entry.BaseColor.b,
+                        current.a);
+                }
+            }
+
+            if (!_sabotageLightsActive)
+            {
+                _luminousNeedsRestore = false;
+            }
+        }
+
+        [HideFromIl2Cpp]
         private static void SwapRemove<T>(List<T> list, int index)
         {
             int last = list.Count - 1;
@@ -217,6 +298,13 @@ namespace AmongUsChristmasTheme.Core.AnimationController
             public float Amplitude;
             public float Speed;
             public float Elapsed;
+        }
+
+        private struct LuminousEntry
+        {
+            public SpriteRenderer Renderer;
+            public Color BaseColor;
+            public float PhaseOffset;
         }
     }
 }

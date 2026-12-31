@@ -7,16 +7,16 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 
 An open-source, production-quality **Switchable Theme Mod** for **Among Us** built on **BepInEx 6 (Unity IL2CPP)** and **Reactor**, featuring:
-- **Happy New Year 2027** (`newyear2027`, default) — Streamer-grade overhaul for **Dropship Lobby** and **The Skeld (all 14 rooms + hallways)** powered by **runtime Scene-Anchor Grounding** (`SceneAnchorResolver`) so every prop snaps cleanly to real Unity walls, corners, tables, and consoles with zero floating or clipped objects.
-- **Christmas** (`christmas`) — Original winter overhaul with falling snow, trees, string lights, wreaths, and presents (kept intact).
+- **Happy New Year 2027** (`newyear2027`, default) — Streamer-grade overhaul for **Dropship Lobby** and **The Skeld (all 14 rooms + hallways)** powered by **runtime Scene-Anchor Grounding** (`SceneAnchorResolver`), live **10s Midnight Countdown (`F10`)**, **Sabotage-Reactive Atmosphere**, and **Party Popper Celebration Bursts**.
+- **Christmas** (`christmas`) — Upgraded in **v1.2.0** to the same **runtime `SceneAnchorResolver`** across **Dropship Lobby** and **all 14 Skeld rooms + hallways** with zero clipping/floating, falling snow, snow-sparkle celebration bursts, and sabotage-reactive festive lights.
 - **None (Vanilla)** (`none`) — Instant one-click switch back to vanilla Among Us visuals.
 
 ---
 
-## Features
+## Features (v1.2.0)
 
 ### 1. Switchable Theme System (`None` / `Christmas` / `Happy New Year 2027`)
-- **Live In-Game Switching (`F9`)**: Press **`F9`** at any time in the Lobby or on The Skeld to open the **Theme Switcher & Inspector** and click **`None (Vanilla)`**, **`Christmas`**, or **`Happy New Year 2027`** — switches immediately with zero disk I/O and automatically persists your choice.
+- **Always-Visible On-Screen Theme Switcher + `F8` / `F9` Hotkeys**: Click the top-right **`Themes: ...`** button (or press **`F8`** / **`F9`**) in the Main Menu, Dropship Lobby, Freeplay, or live matches to switch themes immediately with zero disk I/O and automatic config persistence.
 - **Persistent Config File**: Stored at `BepInEx/config/com.amonguschristmastheme.mod.cfg`:
   ```ini
   [General]
@@ -24,34 +24,27 @@ An open-source, production-quality **Switchable Theme Mod** for **Among Us** bui
   ```
   Valid values: `none`, `christmas`, `newyear2027`.
 
-### 2. Happy New Year 2027 Theme (Lobby + The Skeld)
-- **Global Atmosphere & VFX**:
-  - Subtle **Midnight Celebration** edge vignette (transparent center so gameplay visibility stays 100% crisp).
-  - Gentle falling golden confetti, champagne sparkles, and neon accents (`WeatherSystem`, capped at 140 particles, zero per-frame GC allocations).
-  - **Outer-Space Window Fireworks**: Periodic colorful firework bursts visible in outer space through windows in **Cafeteria**, **Weapons**, **Navigation**, and **Shields**.
-- **Dropship Lobby ("VIP Countdown Lounge")**:
-  - Glowing `"2027"` neon/gold marquee sign centered cleanly above the top wall.
-  - Royal crimson & gold **VIP carpet runner** aligned to the actual customization laptop (`background` layer so crewmates walk on top).
-  - Gold & black **balloon clusters** anchored neatly in interior corners (`ysort` base pivot + gentle sway).
-  - Animated festive fairy lights & bunting along the top frame + **party popper confetti burst** on lobby spawn.
-- **The Skeld (All 14 Rooms + Hallways) — Runtime Scene-Anchor Grounding**:
-  - **Cafeteria ("Times Square" Centerpiece)**: Suspended animated disco ball chandelier directly over `MeetingSpawnCenter` (`foreground` layer so players walk underneath), `"HAPPY NEW YEAR 2027"` upper-wall banner, flanking string lights, table-perimeter gold star floor decals, and corner balloons.
-  - **Storage ("Party Supply Depot")**: Stacked firework crates, gift boxes, and gold-banded party prop barrels grounded beside real Storage consoles/corners.
-  - **Navigation & Weapons ("Fireworks Observatory")**: Framed `"2027"` wall plaques, window star sparkles, and periodic distant outer-space fireworks.
-  - **Admin, MedBay, Electrical, O2, Shields, Comms, Security, Upper Engine, Lower Engine, Reactor**: Framed `"2027"` golden wall plaques mounted on real upper-wall seams + safe corner balloon bouquets or gold star floor decals.
-  - **Hallways & Corridors**: Overhead animated golden string lights connecting major rooms without obstructing movement.
-- **Interactive Surprises & Streamer Flair**:
-  - **Party Popper Confetti Bursts** on Lobby spawn, Game start, Emergency Meetings, and completing tasks (plus a `"Test Party Popper Burst"` button in `F9`).
-  - Celebratory golden `"2027"` flair on **HUD**, **Emergency Meeting**, and **Victory / EndGame** screens.
-- **Zero-Glitch Placement Guarantee (`SceneAnchorResolver`)**:
-  - Every New Year 2027 prop resolves against live Unity `PlainShipRoom.roomArea` colliders, `ShipStatus.MeetingSpawnCenter`, `AllConsoles`, `AllVents`, and `Physics2D.OverlapCircleAll` wall checks — never half-clipped into walls, never floating in empty void, and never blocking doorways, vents, or task hitboxes.
+### 2. Streamer & Interactive Features (Works for Both Themes!)
+- **Live 10s Midnight Countdown (`F10` or One-Click Button)**:
+  - Press **`F10`** anytime (or click **`Start 10s Midnight Countdown (F10)`** in the Theme Switcher) to display a bold on-screen countdown (`10... 9... ... 1... HAPPY NEW YEAR 2027!` or `MERRY CHRISTMAS!`) followed by a **4.5-second Grand Finale** with multi-wave confetti / snow-sparkle bursts, simultaneous outer-space fireworks across all windows, and a pulsing celebratory banner.
+- **Sabotage-Reactive Atmosphere**:
+  - **Lights Sabotaged**: Festive string lights, neon `2027` plaques, marquees, wreaths, and disco balls subtly glow and pulse brighter in the dark, restoring immediately when Lights are fixed.
+  - **Reactor / O2 Sabotaged**: Subtle pulsing red emergency tint along the screen edges that clears immediately once resolved.
+  - **Live Status**: Active sabotages (`Lights`, `Reactor`, `O2`, `Comms`) are also shown live inside the Inspector window.
+- **Interactive Celebration Moments**:
+  - Automatic festive micro-bursts on **Lobby spawn**, **Game start**, **Task completion**, **Emergency Meetings** (with themed meeting banners/wreaths), and **Victory / EndGame screens** — golden party poppers in **Happy New Year 2027**, icy snow sparkles in **Christmas**.
 
-### 3. Reusable Modular Theme Engine (`src/Core/`)
-- `Core/ThemeEngine` (`ITheme`, `IThemeContext`, `ThemeManager`, `DepthSortUtility`, `ThemeConfigModels`, `InteractivePatches`)
-- `Core/SpriteCache` — preloads all theme PNGs once at startup with zero runtime disk I/O.
-- `Core/AnimationController` — `Time.deltaTime`-driven frame sequences, sway, and twinkle animations.
-- `Core/WeatherSystem` — capped particle emitters for Christmas snow, New Year confetti, party popper bursts, and space window fireworks.
-- `Core/DebugInspector` — `F9` Theme Switcher, live player coordinates, room detector, `skeld.json` hot-reload, `"Dump Scene Anchors"` logger, and `"Test Party Popper Burst"`.
+### 3. Runtime Scene-Anchor Grounding (`Core/ThemeEngine/SceneAnchorResolver`)
+- Shared across **both** **Christmas** and **Happy New Year 2027** for **Dropship Lobby** and **all 14 Skeld rooms + 6 major corridors**:
+  - Anchors props to live Unity `PlainShipRoom.roomArea` colliders, `ShipStatus.MeetingSpawnCenter`, `AllConsoles`, `AllVents`, `LobbyBehaviour.SpawnPositions`, and `Physics2D` wall raycasts.
+  - Raycast-bounded `hallway_midpoint` snapping ensures overhead corridor string lights (including angled/L-shaped corridors like `Weapons ↔ Navigation` and `Cafeteria ↔ Weapons`) stay strictly inside walkable hallway bounds and never drift into hull walls or outer space.
+
+### 4. Reusable Modular Theme Engine (`src/Core/`)
+- `Core/ThemeEngine` (`ITheme`, `IThemeContext`, `ThemeManager`, `SceneAnchorResolver`, `DepthSortUtility`, `ThemeConfigModels`, `MidnightCountdownState`, `SabotageDetector`, `InteractivePatches`)
+- `Core/SpriteCache` — preloads all 25 theme PNGs once at startup with zero runtime disk I/O.
+- `Core/AnimationController` — `Time.deltaTime`-driven frame sequences, sway, twinkle, and sabotage-reactive luminous glow.
+- `Core/WeatherSystem` — capped particle emitters for Christmas snow, snow-sparkle bursts, New Year confetti, party popper bursts, and multi-window outer-space fireworks.
+- `Core/DebugInspector` — always-visible Theme Switcher button, `F8`/`F9` Inspector, `F10` Midnight Countdown HUD, emergency sabotage edge tint, `skeld.json` hot-reload, `"Dump Anchors"`, and `"Test Celebration Burst"`.
 
 ---
 
@@ -72,10 +65,10 @@ An open-source, production-quality **Switchable Theme Mod** for **Among Us** bui
 1. Ensure **BepInEx 6 Unity IL2CPP** and **Reactor** are installed in your Among Us Steam directory:
    `~/.local/share/Steam/steamapps/common/Among Us/`
 
-2. Extract `dist/AmongUsChristmasTheme-v1.1.0.zip` (from this repo or GitHub Releases) directly into your Among Us Steam directory:
+2. Extract `dist/AmongUsChristmasTheme-v1.2.0.zip` (from this repo or GitHub Releases) directly into your Among Us Steam directory:
 
 ```bash
-unzip -o dist/AmongUsChristmasTheme-v1.1.0.zip -d ~/.local/share/Steam/steamapps/common/Among\ Us/
+unzip -o dist/AmongUsChristmasTheme-v1.2.0.zip -d ~/.local/share/Steam/steamapps/common/Among\ Us/
 ```
 
 3. Verify the extracted layout:
@@ -92,7 +85,7 @@ ls -la ~/.local/share/Steam/steamapps/common/Among\ Us/BepInEx/plugins/AmongUsCh
 WINEDLLOVERRIDES="winhttp=n,b" %command%
 ```
 
-5. Launch **Among Us** from Steam, host or join **The Skeld** (or Freeplay), and press **`F9`** anytime to switch between **None (Vanilla)**, **Christmas**, and **Happy New Year 2027**!
+5. Launch **Among Us** from Steam, host or join **The Skeld** (or Freeplay), click **`Themes: ...`** (or press **`F8`** / **`F9`**) to switch themes anytime, and press **`F10`** for the **10s Midnight Countdown**!
 
 ---
 
@@ -100,7 +93,7 @@ WINEDLLOVERRIDES="winhttp=n,b" %command%
 
 ```powershell
 $AmongUsDir = "C:\Program Files (x86)\Steam\steamapps\common\Among Us"
-Expand-Archive -Path ".\dist\AmongUsChristmasTheme-v1.1.0.zip" -DestinationPath $AmongUsDir -Force
+Expand-Archive -Path ".\dist\AmongUsChristmasTheme-v1.2.0.zip" -DestinationPath $AmongUsDir -Force
 ```
 
 ---
@@ -134,14 +127,14 @@ python3 tools/generate_ny2027_assets.py   # Happy New Year 2027 sprites (16 PNGs
 Copy-paste this prompt into Antigravity on your Ubuntu Linux machine to pull, build, install, switch themes, and launch cleanly:
 
 ```text
-Build, install, and launch the AmongUsChristmasTheme v1.1.0 mod (with Happy New Year 2027 + Switchable Theme System) for Among Us (Steam + Proton) on this Ubuntu Linux machine:
+Build, install, and launch the AmongUsChristmasTheme v1.2.0 mod (with SceneAnchorResolver-upgraded Christmas + Happy New Year 2027, Live F10 Midnight Countdown, Sabotage-Reactive Atmosphere, and Celebration Bursts) for Among Us (Steam + Proton) on this Ubuntu Linux machine:
 
 1. Locate my Among Us Steam installation directory (check ~/.local/share/Steam/steamapps/common/Among Us, ~/.steam/steam/steamapps/common/Among Us, and any Steam libraryfolders.vdf paths). Verify BepInEx (winhttp.dll and BepInEx/plugins/) is present; if missing, stop and tell me.
-2. Pull the latest main branch of https://github.com/aounraza379/among-us (or use the local clone), then either build from source (`dotnet restore && dotnet build -c Release && dotnet test -c Release --no-build`) or use `dist/AmongUsChristmasTheme-v1.1.0.zip`.
+2. Pull the latest main branch of https://github.com/aounraza379/among-us (or use the local clone), then either build from source (`dotnet restore && dotnet build -c Release && dotnet test -c Release --no-build`) or use `dist/AmongUsChristmasTheme-v1.2.0.zip`.
 3. Install the compiled `AmongUsChristmasTheme.dll` and both `themes/christmas/` (skeld.json + 9 PNGs) and `themes/newyear2027/` (skeld.json + 16 PNGs) into `<Among Us>/BepInEx/plugins/AmongUsChristmasTheme/`.
 4. Verify all 28 files exist and are non-empty (`AmongUsChristmasTheme.dll`, 2 `skeld.json` files, 9 Christmas PNGs, 16 New Year 2027 PNGs), and confirm Steam's localconfig.vdf for AppID 945360 contains `WINEDLLOVERRIDES="winhttp=n,b" %command%`.
-5. Optional theme pre-selection: check `<Among Us>/BepInEx/config/com.amonguschristmastheme.mod.cfg` (`ActiveTheme = newyear2027`, or set to `christmas` / `none` if requested). Remind me I can also press F9 in-game to switch themes live or click "Dump Scene Anchors".
-6. Launch Among Us via Steam (`steam steam://rungameid/945360 &`), wait a few seconds, and check `<Among Us>/BepInEx/LogOutput.log` to confirm `AmongUsChristmasTheme v1.1.0` loaded with 0 errors and preloaded all 25 cached textures.
+5. Optional theme pre-selection: check `<Among Us>/BepInEx/config/com.amonguschristmastheme.mod.cfg` (`ActiveTheme = newyear2027`, or set to `christmas` / `none` if requested). Remind me I can click the on-screen "Themes" button (or press F8/F9) to switch themes live, and press F10 anytime to start the 10s Midnight Countdown!
+6. Launch Among Us via Steam (`steam steam://rungameid/945360 &`), wait a few seconds, and check `<Among Us>/BepInEx/LogOutput.log` to confirm `AmongUsChristmasTheme v1.2.0` loaded with 0 errors and preloaded all 25 cached textures.
 ```
 
 ## License

@@ -18,7 +18,7 @@ using Reactor.Networking.Attributes;
 
 namespace AmongUsChristmasTheme;
 
-[BepInAutoPlugin("com.amonguschristmastheme.mod", "AmongUsChristmasTheme", "1.1.0")]
+[BepInAutoPlugin("com.amonguschristmastheme.mod", "AmongUsChristmasTheme", "1.2.0")]
 [BepInProcess("Among Us.exe")]
 [BepInDependency(ReactorPlugin.Id)]
 [ReactorModFlags(ModFlags.None)]
@@ -87,7 +87,7 @@ public partial class ChristmasThemePlugin : BasePlugin
 
         Harmony.PatchAll();
         Log.LogInfo(
-            $"{Name} v{Version} loaded successfully (Theme: '{themeManager.ActiveThemeId}', available: none, christmas, newyear2027). Press F9 in-game to switch themes.");
+            $"{Name} v{Version} loaded successfully (Theme: '{themeManager.ActiveThemeId}', available: none, christmas, newyear2027). Press F8/F9 to switch themes or F10 for 10s Midnight Countdown.");
     }
 
     private static string ResolvePluginDirectory()

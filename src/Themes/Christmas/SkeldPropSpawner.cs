@@ -6,7 +6,8 @@ using UnityEngine;
 namespace AmongUsChristmasTheme.Themes.Christmas;
 
 /// <summary>
-/// Spawns cached Skeld and Dropship Lobby Christmas props using YSort depth math and deltaTime animations.
+/// Spawns cached Skeld and Dropship Lobby Christmas props using runtime
+/// <see cref="SceneAnchorResolver"/> grounding, YSort depth math, and deltaTime animations.
 /// Performs zero disk I/O and zero texture decoding.
 /// </summary>
 public static class SkeldPropSpawner
@@ -46,6 +47,8 @@ public static class SkeldPropSpawner
         themeManager.TrackSpawnedRoot(root);
 
         int spawnedCount = 0;
+        int skippedUnsafe = 0;
+
         for (int i = 0; i < config.Props.Count; i++)
         {
             PropPlacementConfig prop = config.Props[i];
@@ -54,14 +57,22 @@ public static class SkeldPropSpawner
                 continue;
             }
 
-            if (SpawnSingleProp(root.transform, prop, context))
+            SceneAnchorResolver.ResolvedPlacement resolved = SceneAnchorResolver.ResolveSkeldProp(shipStatus, prop);
+            if (!resolved.IsValid)
+            {
+                skippedUnsafe++;
+                continue;
+            }
+
+            if (SpawnSinglePropAt(root.transform, prop, resolved.Position, context))
             {
                 spawnedCount++;
             }
         }
 
         themeManager.SpawnedPropCount = spawnedCount;
-        context.Log.LogInfo($"SkeldPropSpawner spawned {spawnedCount} Christmas prop(s) on The Skeld.");
+        context.Log.LogInfo(
+            $"SkeldPropSpawner spawned {spawnedCount} grounded Christmas prop(s) on The Skeld (skipped {skippedUnsafe} tight corner(s)).");
     }
 
     public static void SpawnLobbyProps(
@@ -80,61 +91,32 @@ public static class SkeldPropSpawner
         root.transform.SetParent(lobby.transform, false);
         themeManager.TrackSpawnedRoot(root);
 
+        SceneAnchorResolver.LobbyAnchors anchors = SceneAnchorResolver.ResolveLobbyAnchors(lobby);
         int spawnedCount = 0;
 
-        spawnedCount += SpawnSingleProp(root.transform, new PropPlacementConfig
-        {
-            Id = "lobby_christmas_tree",
-            Room = "Dropship",
-            Sprite = "christmas_tree.png",
-            X = -1.8f,
-            Y = 2.2f,
-            Scale = 0.9f,
-            Rotation = 0f,
-            Layer = "ysort",
-            SortingOrderOffset = 0,
-            PivotX = 0.5f,
-            PivotY = 0.12f,
-            Animation = new PropAnimationConfig
-            {
-                Type = "sway",
-                Amplitude = 1.5f,
-                Speed = 1.5f
-            }
-        }, context) ? 1 : 0;
-
-        spawnedCount += SpawnSingleProp(root.transform, new PropPlacementConfig
+        // 1. Center top-wall Christmas wreath
+        spawnedCount += SpawnSinglePropAt(root.transform, new PropPlacementConfig
         {
             Id = "lobby_wreath",
             Room = "Dropship",
             Sprite = "wreath.png",
-            X = 0.0f,
-            Y = 3.0f,
             Scale = 0.78f,
-            Rotation = 0f,
             Layer = "foreground",
-            SortingOrderOffset = 0,
+            SortingOrderOffset = 3,
             PivotX = 0.5f,
             PivotY = 0.5f,
-            Animation = new PropAnimationConfig
-            {
-                Type = "sway",
-                Amplitude = 1.8f,
-                Speed = 1.4f
-            }
-        }, context) ? 1 : 0;
+            Animation = new PropAnimationConfig { Type = "sway", Amplitude = 1.8f, Speed = 1.4f }
+        }, anchors.TopWallCenter, context) ? 1 : 0;
 
-        spawnedCount += SpawnSingleProp(root.transform, new PropPlacementConfig
+        // 2. Flanking festive string lights along top frame
+        spawnedCount += SpawnSinglePropAt(root.transform, new PropPlacementConfig
         {
-            Id = "lobby_string_lights",
+            Id = "lobby_string_lights_left",
             Room = "Dropship",
-            Sprite = "string_lights_0.png",
-            X = 0.0f,
-            Y = 3.3f,
-            Scale = 1.0f,
-            Rotation = 0f,
+            Sprite = StringLightFrames[0],
+            Scale = 0.9f,
             Layer = "foreground",
-            SortingOrderOffset = 1,
+            SortingOrderOffset = 2,
             PivotX = 0.5f,
             PivotY = 0.5f,
             Animation = new PropAnimationConfig
@@ -143,40 +125,95 @@ public static class SkeldPropSpawner
                 Frames = new List<string>(StringLightFrames),
                 Fps = 2.5f
             }
-        }, context) ? 1 : 0;
+        }, new Vector2(anchors.TopWallCenter.x - 1.8f, anchors.TopWallCenter.y - 0.12f), context) ? 1 : 0;
 
-        spawnedCount += SpawnSingleProp(root.transform, new PropPlacementConfig
+        spawnedCount += SpawnSinglePropAt(root.transform, new PropPlacementConfig
+        {
+            Id = "lobby_string_lights_right",
+            Room = "Dropship",
+            Sprite = StringLightFrames[0],
+            Scale = 0.9f,
+            Layer = "foreground",
+            SortingOrderOffset = 2,
+            PivotX = 0.5f,
+            PivotY = 0.5f,
+            Animation = new PropAnimationConfig
+            {
+                Type = "frames",
+                Frames = new List<string>(StringLightFrames),
+                Fps = 2.5f
+            }
+        }, new Vector2(anchors.TopWallCenter.x + 1.8f, anchors.TopWallCenter.y - 0.12f), context) ? 1 : 0;
+
+        // 3. Shimmering icicles along upper frame
+        spawnedCount += SpawnSinglePropAt(root.transform, new PropPlacementConfig
+        {
+            Id = "lobby_icicles",
+            Room = "Dropship",
+            Sprite = "icicles.png",
+            Scale = 0.82f,
+            Layer = "foreground",
+            SortingOrderOffset = 1,
+            PivotX = 0.5f,
+            PivotY = 0.85f,
+            Animation = new PropAnimationConfig { Type = "twinkle", Amplitude = 0.14f, Speed = 2.0f }
+        }, new Vector2(anchors.TopWallCenter.x, anchors.TopWallCenter.y - 0.35f), context) ? 1 : 0;
+
+        // 4. Grounded Christmas trees in top-left & top-right corners (YSort base pivot)
+        spawnedCount += SpawnSinglePropAt(root.transform, new PropPlacementConfig
+        {
+            Id = "lobby_christmas_tree_tl",
+            Room = "Dropship",
+            Sprite = "christmas_tree.png",
+            Scale = 0.86f,
+            Layer = "ysort",
+            SortingOrderOffset = 0,
+            PivotX = 0.5f,
+            PivotY = 0.12f,
+            Animation = new PropAnimationConfig { Type = "sway", Amplitude = 1.5f, Speed = 1.5f }
+        }, anchors.TopLeftCorner, context) ? 1 : 0;
+
+        spawnedCount += SpawnSinglePropAt(root.transform, new PropPlacementConfig
+        {
+            Id = "lobby_christmas_tree_tr",
+            Room = "Dropship",
+            Sprite = "christmas_tree.png",
+            Scale = 0.84f,
+            Layer = "ysort",
+            SortingOrderOffset = 0,
+            PivotX = 0.5f,
+            PivotY = 0.12f,
+            Animation = new PropAnimationConfig { Type = "sway", Amplitude = 1.4f, Speed = 1.35f }
+        }, anchors.TopRightCorner, context) ? 1 : 0;
+
+        // 5. Wrapped presents grounded in bottom-left corner
+        spawnedCount += SpawnSinglePropAt(root.transform, new PropPlacementConfig
         {
             Id = "lobby_wrapped_presents",
             Room = "Dropship",
             Sprite = "wrapped_presents.png",
-            X = -1.2f,
-            Y = 1.5f,
-            Scale = 0.85f,
-            Rotation = 0f,
+            Scale = 0.82f,
             Layer = "ysort",
             SortingOrderOffset = 0,
             PivotX = 0.5f,
             PivotY = 0.2f
-        }, context) ? 1 : 0;
+        }, anchors.BottomLeftCorner, context) ? 1 : 0;
 
-        spawnedCount += SpawnSingleProp(root.transform, new PropPlacementConfig
+        // 6. Soft floor snowdrift in bottom-right corner (background layer)
+        spawnedCount += SpawnSinglePropAt(root.transform, new PropPlacementConfig
         {
             Id = "lobby_snowdrift",
             Room = "Dropship",
             Sprite = "snowdrift.png",
-            X = 1.8f,
-            Y = 1.2f,
             Scale = 0.85f,
-            Rotation = 0f,
             Layer = "background",
-            SortingOrderOffset = 0,
+            SortingOrderOffset = 1,
             PivotX = 0.5f,
             PivotY = 0.5f
-        }, context) ? 1 : 0;
+        }, anchors.BottomRightCorner, context) ? 1 : 0;
 
         themeManager.SpawnedPropCount = spawnedCount;
-        context.Log.LogInfo($"SkeldPropSpawner spawned {spawnedCount} Christmas prop(s) in Dropship Lobby.");
+        context.Log.LogInfo($"SkeldPropSpawner spawned {spawnedCount} grounded Christmas prop(s) in Dropship Lobby.");
     }
 
     internal static Sprite[] ResolveFrames(IReadOnlyList<string> frameNames, float pivotX, float pivotY, IThemeContext context)
@@ -201,7 +238,7 @@ public static class SkeldPropSpawner
         return resolved.ToArray();
     }
 
-    private static bool SpawnSingleProp(Transform parent, PropPlacementConfig prop, IThemeContext context)
+    private static bool SpawnSinglePropAt(Transform parent, PropPlacementConfig prop, Vector2 worldPos, IThemeContext context)
     {
         if (!DepthSortUtility.TryParseLayer(prop.Layer, out PropLayer layer))
         {
@@ -217,8 +254,8 @@ public static class SkeldPropSpawner
         var propGo = new GameObject(prop.Id);
         propGo.transform.SetParent(parent, false);
 
-        float z = DepthSortUtility.CalculateLayerZ(prop.Y, layer);
-        propGo.transform.position = new Vector3(prop.X, prop.Y, z);
+        float z = DepthSortUtility.CalculateLayerZ(worldPos.y, layer);
+        propGo.transform.position = new Vector3(worldPos.x, worldPos.y, z);
         propGo.transform.localScale = new Vector3(prop.Scale, prop.Scale, 1f);
         propGo.transform.localRotation = Quaternion.Euler(0f, 0f, prop.Rotation);
 
@@ -227,7 +264,20 @@ public static class SkeldPropSpawner
         renderer.sortingOrder = DepthSortUtility.CalculateSortingOrder(layer, prop.SortingOrderOffset);
 
         RegisterPropAnimation(propGo.transform, renderer, prop, context);
+
+        if (IsLuminousChristmasSprite(prop.Sprite))
+        {
+            context.Animations.RegisterLuminous(renderer);
+        }
+
         return true;
+    }
+
+    private static bool IsLuminousChristmasSprite(string spriteName)
+    {
+        return spriteName.StartsWith("string_lights", StringComparison.OrdinalIgnoreCase)
+            || spriteName.Equals("icicles.png", StringComparison.OrdinalIgnoreCase)
+            || spriteName.Equals("wreath.png", StringComparison.OrdinalIgnoreCase);
     }
 
     private static void RegisterPropAnimation(

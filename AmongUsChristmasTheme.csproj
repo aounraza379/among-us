@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <DebugType>embedded</DebugType>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
     <AssemblyName>AmongUsChristmasTheme</AssemblyName>
     <RootNamespace>AmongUsChristmasTheme</RootNamespace>
     <DefaultItemExcludes>$(DefaultItemExcludes);tests\**;tools\**;dist\**</DefaultItemExcludes>

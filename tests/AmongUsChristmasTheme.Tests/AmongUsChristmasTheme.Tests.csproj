@@ -20,5 +20,6 @@
   <ItemGroup>
     <Compile Include="..\..\src\Core\ThemeEngine\DepthSortUtility.cs" Link="Shared\DepthSortUtility.cs" />
     <Compile Include="..\..\src\Core\ThemeEngine\ThemeConfigModels.cs" Link="Shared\ThemeConfigModels.cs" />
+    <Compile Include="..\..\src\Core\ThemeEngine\MidnightCountdownState.cs" Link="Shared\MidnightCountdownState.cs" />
   </ItemGroup>
 </Project>

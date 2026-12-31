@@ -50,7 +50,7 @@ jobs:
             VERSION="${GITHUB_REF_NAME}"
           else
             SHORT_SHA="${GITHUB_SHA::7}"
-            VERSION="v1.1.0-ci-${SHORT_SHA}"
+            VERSION="v1.2.0-ci-${SHORT_SHA}"
           fi
           echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
           echo "Resolved release version: ${VERSION}"
@@ -99,7 +99,7 @@ jobs:
               2. In Steam -> Among Us -> Properties -> General -> Launch Options, set:
                  WINEDLLOVERRIDES="winhttp=n,b" %command%
               3. Ensure BepInEx 6 Unity IL2CPP and Reactor are installed under BepInEx/.
-              4. Launch Among Us and press F9 in-game to open the Debug Inspector.
+              4. Launch Among Us and press F8/F9 (or click "Themes") to switch themes, or press F10 for the 10s Midnight Countdown.
           """), encoding="utf-8")
           '
 

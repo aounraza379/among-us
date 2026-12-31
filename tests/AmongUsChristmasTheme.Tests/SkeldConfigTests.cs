@@ -51,6 +51,35 @@ public sealed class SkeldConfigTests
     }
 
     [Fact]
+    public void SkeldJson_CoversAll14SkeldRoomsAndHallways_WithRuntimeSceneAnchors()
+    {
+        string[] all14RoomsAndHallways =
+        {
+            "Cafeteria", "Admin", "Weapons", "Navigation", "MedBay", "Electrical", "Storage",
+            "O2", "Shields", "Comms", "Security", "UpperEngine", "LowerEngine", "Reactor",
+            "Hallways"
+        };
+
+        SkeldThemeConfig config = LoadSkeldConfig();
+
+        foreach (string room in all14RoomsAndHallways)
+        {
+            Assert.True(config.Rooms.ContainsKey(room), $"Missing Skeld room '{room}' in themes/christmas/skeld.json.");
+            Assert.True(config.Rooms[room].IsValidBounds(), $"Room '{room}' has invalid bounds.");
+            int count = config.Props.Count(p => string.Equals(p.Room, room, StringComparison.Ordinal));
+            Assert.True(count >= 2, $"Expected at least 2 Christmas props in '{room}', found {count}.");
+        }
+
+        foreach (PropPlacementConfig prop in config.Props)
+        {
+            Assert.NotNull(prop.Anchor);
+            Assert.False(
+                string.Equals(prop.Anchor!.Type, "absolute", StringComparison.OrdinalIgnoreCase),
+                $"Christmas prop '{prop.Id}' must use a runtime SceneAnchorResolver anchor rather than blind absolute coordinates.");
+        }
+    }
+
+    [Fact]
     public void SkeldJson_AllPropsHaveUniqueIds_InRoomBounds_ValidLayerAndAnimation()
     {
         SkeldThemeConfig config = LoadSkeldConfig();

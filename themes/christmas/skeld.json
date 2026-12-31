@@ -3,48 +3,21 @@
   "themeId": "christmas",
   "map": "Skeld",
   "rooms": {
-    "Cafeteria": {
-      "minX": -6.5,
-      "maxX": 4.5,
-      "minY": -2.0,
-      "maxY": 5.5
-    },
-    "Admin": {
-      "minX": 1.5,
-      "maxX": 7.2,
-      "minY": -9.5,
-      "maxY": -5.5
-    },
-    "Weapons": {
-      "minX": 7.0,
-      "maxX": 12.2,
-      "minY": 0.0,
-      "maxY": 4.8
-    },
-    "Navigation": {
-      "minX": 15.0,
-      "maxX": 18.6,
-      "minY": -6.2,
-      "maxY": -2.2
-    },
-    "MedBay": {
-      "minX": -10.6,
-      "maxX": -6.8,
-      "minY": -5.6,
-      "maxY": -1.4
-    },
-    "Electrical": {
-      "minX": -10.2,
-      "maxX": -5.8,
-      "minY": -12.6,
-      "maxY": -7.4
-    },
-    "Storage": {
-      "minX": -4.6,
-      "maxX": 1.2,
-      "minY": -16.6,
-      "maxY": -9.4
-    }
+    "Cafeteria": { "minX": -7.0, "maxX": 5.0, "minY": -3.0, "maxY": 6.5 },
+    "Admin": { "minX": 1.0, "maxX": 8.0, "minY": -10.5, "maxY": -5.0 },
+    "Weapons": { "minX": 6.5, "maxX": 13.0, "minY": -1.0, "maxY": 5.5 },
+    "Navigation": { "minX": 14.0, "maxX": 19.5, "minY": -7.0, "maxY": -1.5 },
+    "MedBay": { "minX": -11.5, "maxX": -6.0, "minY": -6.5, "maxY": -0.5 },
+    "Electrical": { "minX": -11.0, "maxX": -5.0, "minY": -13.5, "maxY": -6.5 },
+    "Storage": { "minX": -5.5, "maxX": 2.0, "minY": -17.5, "maxY": -8.5 },
+    "O2": { "minX": 4.5, "maxX": 9.5, "minY": -6.0, "maxY": -1.5 },
+    "Shields": { "minX": 6.5, "maxX": 12.5, "minY": -14.5, "maxY": -9.0 },
+    "Comms": { "minX": 1.5, "maxX": 7.0, "minY": -17.5, "maxY": -13.0 },
+    "Security": { "minX": -16.0, "maxX": -11.5, "minY": -7.5, "maxY": -2.5 },
+    "UpperEngine": { "minX": -19.5, "maxX": -14.0, "minY": -1.5, "maxY": 4.0 },
+    "LowerEngine": { "minX": -19.5, "maxX": -14.0, "minY": -14.5, "maxY": -9.0 },
+    "Reactor": { "minX": -23.5, "maxX": -19.0, "minY": -9.0, "maxY": -2.5 },
+    "Hallways": { "minX": -20.0, "maxX": 18.0, "minY": -16.0, "maxY": 6.0 }
   },
   "props": [
     {
@@ -53,17 +26,29 @@
       "sprite": "christmas_tree.png",
       "x": -5.2,
       "y": 3.6,
-      "scale": 0.95,
+      "scale": 0.92,
       "rotation": 0.0,
       "layer": "ysort",
       "sortingOrderOffset": 0,
       "pivotX": 0.5,
       "pivotY": 0.12,
-      "animation": {
-        "type": "sway",
-        "amplitude": 1.5,
-        "speed": 1.6
-      }
+      "animation": { "type": "sway", "amplitude": 1.5, "speed": 1.6 },
+      "anchor": { "type": "room_corner", "room": "Cafeteria", "corner": "top_left", "requireWalkable": true, "clearanceRadius": 0.55 }
+    },
+    {
+      "id": "cafeteria_tree_right",
+      "room": "Cafeteria",
+      "sprite": "christmas_tree.png",
+      "x": 3.2,
+      "y": 3.6,
+      "scale": 0.9,
+      "rotation": 0.0,
+      "layer": "ysort",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.12,
+      "animation": { "type": "sway", "amplitude": 1.4, "speed": 1.5 },
+      "anchor": { "type": "room_corner", "room": "Cafeteria", "corner": "top_right", "requireWalkable": true, "clearanceRadius": 0.55 }
     },
     {
       "id": "cafeteria_presents",
@@ -71,77 +56,67 @@
       "sprite": "wrapped_presents.png",
       "x": -3.8,
       "y": 3.2,
-      "scale": 0.85,
+      "scale": 0.82,
       "rotation": 0.0,
       "layer": "ysort",
       "sortingOrderOffset": 0,
       "pivotX": 0.5,
       "pivotY": 0.2,
-      "animation": {
-        "type": "none"
-      }
+      "animation": { "type": "none" },
+      "anchor": { "type": "room_corner", "room": "Cafeteria", "corner": "top_left", "offsetX": 1.15, "offsetY": -0.35, "requireWalkable": true, "clearanceRadius": 0.45 }
     },
     {
       "id": "cafeteria_wreath",
       "room": "Cafeteria",
       "sprite": "wreath.png",
       "x": -1.0,
-      "y": 4.9,
-      "scale": 0.8,
+      "y": 5.3,
+      "scale": 0.82,
       "rotation": 0.0,
       "layer": "foreground",
-      "sortingOrderOffset": 0,
+      "sortingOrderOffset": 3,
       "pivotX": 0.5,
       "pivotY": 0.5,
-      "animation": {
-        "type": "sway",
-        "amplitude": 2.0,
-        "speed": 1.4
-      }
+      "animation": { "type": "sway", "amplitude": 2.0, "speed": 1.4 },
+      "anchor": { "type": "room_wall_top", "room": "Cafeteria", "normX": 0.5, "offsetY": 0.3 }
     },
     {
       "id": "cafeteria_lights_left",
       "room": "Cafeteria",
       "sprite": "string_lights_0.png",
       "x": -3.5,
-      "y": 5.0,
-      "scale": 1.0,
+      "y": 5.1,
+      "scale": 0.96,
       "rotation": 0.0,
       "layer": "foreground",
-      "sortingOrderOffset": 1,
+      "sortingOrderOffset": 2,
       "pivotX": 0.5,
       "pivotY": 0.5,
       "animation": {
         "type": "frames",
-        "frames": [
-          "string_lights_0.png",
-          "string_lights_1.png",
-          "string_lights_2.png"
-        ],
+        "frames": ["string_lights_0.png", "string_lights_1.png", "string_lights_2.png"],
         "fps": 2.5
-      }
+      },
+      "anchor": { "type": "room_wall_top", "room": "Cafeteria", "normX": 0.22, "offsetY": 0.18 }
     },
     {
       "id": "cafeteria_lights_right",
       "room": "Cafeteria",
       "sprite": "string_lights_0.png",
       "x": 1.8,
-      "y": 5.0,
-      "scale": 1.0,
+      "y": 5.1,
+      "scale": 0.96,
       "rotation": 0.0,
       "layer": "foreground",
-      "sortingOrderOffset": 1,
+      "sortingOrderOffset": 2,
       "pivotX": 0.5,
       "pivotY": 0.5,
       "animation": {
         "type": "frames",
-        "frames": [
-          "string_lights_0.png",
-          "string_lights_1.png",
-          "string_lights_2.png"
-        ],
+        "frames": ["string_lights_0.png", "string_lights_1.png", "string_lights_2.png"],
         "fps": 2.5
-      }
+      },
+      "anchor": { "type": "room_wall_top", "room": "Cafeteria", "normX": 0.78, "offsetY": 0.18 }
     },
     {
       "id": "cafeteria_snowdrift",
@@ -149,51 +124,59 @@
       "sprite": "snowdrift.png",
       "x": 3.3,
       "y": -1.2,
-      "scale": 0.9,
+      "scale": 0.88,
       "rotation": 0.0,
       "layer": "background",
-      "sortingOrderOffset": 0,
+      "sortingOrderOffset": 1,
       "pivotX": 0.5,
       "pivotY": 0.5,
-      "animation": {
-        "type": "none"
-      }
+      "animation": { "type": "none" },
+      "anchor": { "type": "room_corner", "room": "Cafeteria", "corner": "bottom_right", "requireWalkable": true, "clearanceRadius": 0.45 }
+    },
+    {
+      "id": "cafeteria_table_snowdrift_left",
+      "room": "Cafeteria",
+      "sprite": "snowdrift.png",
+      "x": -3.1,
+      "y": 1.1,
+      "scale": 0.65,
+      "rotation": 0.0,
+      "layer": "background",
+      "sortingOrderOffset": 1,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": { "type": "none" },
+      "anchor": { "type": "meeting_table", "room": "Cafeteria", "offsetX": -2.25, "offsetY": -0.1, "requireWalkable": true, "clearanceRadius": 0.35 }
     },
     {
       "id": "cafeteria_icicles",
       "room": "Cafeteria",
       "sprite": "icicles.png",
       "x": 0.4,
-      "y": 5.1,
-      "scale": 0.9,
+      "y": 5.2,
+      "scale": 0.88,
       "rotation": 0.0,
       "layer": "foreground",
-      "sortingOrderOffset": 0,
+      "sortingOrderOffset": 1,
       "pivotX": 0.5,
       "pivotY": 0.85,
-      "animation": {
-        "type": "twinkle",
-        "amplitude": 0.12,
-        "speed": 2.0
-      }
+      "animation": { "type": "twinkle", "amplitude": 0.12, "speed": 2.0 },
+      "anchor": { "type": "room_wall_top", "room": "Cafeteria", "normX": 0.64, "offsetY": 0.12 }
     },
     {
       "id": "admin_wreath",
       "room": "Admin",
       "sprite": "wreath.png",
       "x": 3.0,
-      "y": -6.0,
-      "scale": 0.75,
+      "y": -5.8,
+      "scale": 0.72,
       "rotation": 0.0,
       "layer": "foreground",
-      "sortingOrderOffset": 0,
+      "sortingOrderOffset": 2,
       "pivotX": 0.5,
       "pivotY": 0.5,
-      "animation": {
-        "type": "sway",
-        "amplitude": 1.8,
-        "speed": 1.3
-      }
+      "animation": { "type": "sway", "amplitude": 1.8, "speed": 1.3 },
+      "anchor": { "type": "room_wall_top", "room": "Admin", "normX": 0.35, "offsetY": 0.24 }
     },
     {
       "id": "admin_lights",
@@ -201,21 +184,18 @@
       "sprite": "string_lights_0.png",
       "x": 5.2,
       "y": -5.8,
-      "scale": 0.95,
+      "scale": 0.9,
       "rotation": 0.0,
       "layer": "foreground",
-      "sortingOrderOffset": 1,
+      "sortingOrderOffset": 2,
       "pivotX": 0.5,
       "pivotY": 0.5,
       "animation": {
         "type": "frames",
-        "frames": [
-          "string_lights_0.png",
-          "string_lights_1.png",
-          "string_lights_2.png"
-        ],
+        "frames": ["string_lights_0.png", "string_lights_1.png", "string_lights_2.png"],
         "fps": 2.5
-      }
+      },
+      "anchor": { "type": "room_wall_top", "room": "Admin", "normX": 0.68, "offsetY": 0.2 }
     },
     {
       "id": "admin_presents",
@@ -223,15 +203,14 @@
       "sprite": "wrapped_presents.png",
       "x": 6.2,
       "y": -8.7,
-      "scale": 0.8,
+      "scale": 0.78,
       "rotation": 0.0,
       "layer": "ysort",
       "sortingOrderOffset": 0,
       "pivotX": 0.5,
       "pivotY": 0.2,
-      "animation": {
-        "type": "none"
-      }
+      "animation": { "type": "none" },
+      "anchor": { "type": "room_corner", "room": "Admin", "corner": "top_right", "requireWalkable": true, "clearanceRadius": 0.5 }
     },
     {
       "id": "admin_snowdrift",
@@ -239,49 +218,44 @@
       "sprite": "snowdrift.png",
       "x": 2.4,
       "y": -8.9,
-      "scale": 0.85,
+      "scale": 0.8,
       "rotation": 0.0,
       "layer": "background",
-      "sortingOrderOffset": 0,
+      "sortingOrderOffset": 1,
       "pivotX": 0.5,
       "pivotY": 0.5,
-      "animation": {
-        "type": "none"
-      }
+      "animation": { "type": "none" },
+      "anchor": { "type": "room_corner", "room": "Admin", "corner": "bottom_left", "requireWalkable": true, "clearanceRadius": 0.45 }
     },
     {
       "id": "weapons_tree",
       "room": "Weapons",
       "sprite": "christmas_tree.png",
-      "x": 11.1,
+      "x": 8.0,
       "y": 3.3,
-      "scale": 0.88,
+      "scale": 0.86,
       "rotation": 0.0,
       "layer": "ysort",
       "sortingOrderOffset": 0,
       "pivotX": 0.5,
       "pivotY": 0.12,
-      "animation": {
-        "type": "sway",
-        "amplitude": 1.2,
-        "speed": 1.5
-      }
+      "animation": { "type": "sway", "amplitude": 1.2, "speed": 1.5 },
+      "anchor": { "type": "room_corner", "room": "Weapons", "corner": "top_left", "requireWalkable": true, "clearanceRadius": 0.55 }
     },
     {
       "id": "weapons_presents",
       "room": "Weapons",
       "sprite": "wrapped_presents.png",
-      "x": 10.0,
-      "y": 2.9,
-      "scale": 0.8,
+      "x": 9.8,
+      "y": 2.6,
+      "scale": 0.78,
       "rotation": 0.0,
       "layer": "ysort",
       "sortingOrderOffset": 0,
       "pivotX": 0.5,
       "pivotY": 0.2,
-      "animation": {
-        "type": "none"
-      }
+      "animation": { "type": "none" },
+      "anchor": { "type": "room_corner", "room": "Weapons", "corner": "bottom_left", "requireWalkable": true, "clearanceRadius": 0.5 }
     },
     {
       "id": "weapons_lights",
@@ -289,21 +263,18 @@
       "sprite": "string_lights_0.png",
       "x": 9.4,
       "y": 4.4,
-      "scale": 0.95,
+      "scale": 0.92,
       "rotation": 0.0,
       "layer": "foreground",
-      "sortingOrderOffset": 1,
+      "sortingOrderOffset": 2,
       "pivotX": 0.5,
       "pivotY": 0.5,
       "animation": {
         "type": "frames",
-        "frames": [
-          "string_lights_0.png",
-          "string_lights_1.png",
-          "string_lights_2.png"
-        ],
+        "frames": ["string_lights_0.png", "string_lights_1.png", "string_lights_2.png"],
         "fps": 2.5
-      }
+      },
+      "anchor": { "type": "room_wall_top", "room": "Weapons", "normX": 0.55, "offsetY": 0.22 }
     },
     {
       "id": "weapons_icicles",
@@ -311,109 +282,93 @@
       "sprite": "icicles.png",
       "x": 7.9,
       "y": 4.4,
-      "scale": 0.85,
+      "scale": 0.82,
       "rotation": 0.0,
       "layer": "foreground",
-      "sortingOrderOffset": 0,
+      "sortingOrderOffset": 1,
       "pivotX": 0.5,
       "pivotY": 0.85,
-      "animation": {
-        "type": "twinkle",
-        "amplitude": 0.12,
-        "speed": 1.8
-      }
+      "animation": { "type": "twinkle", "amplitude": 0.12, "speed": 1.8 },
+      "anchor": { "type": "room_wall_top", "room": "Weapons", "normX": 0.28, "offsetY": 0.12 }
     },
     {
       "id": "navigation_wreath",
       "room": "Navigation",
       "sprite": "wreath.png",
       "x": 16.0,
-      "y": -2.7,
-      "scale": 0.72,
+      "y": -2.5,
+      "scale": 0.7,
       "rotation": 0.0,
       "layer": "foreground",
-      "sortingOrderOffset": 0,
+      "sortingOrderOffset": 2,
       "pivotX": 0.5,
       "pivotY": 0.5,
-      "animation": {
-        "type": "sway",
-        "amplitude": 1.6,
-        "speed": 1.4
-      }
+      "animation": { "type": "sway", "amplitude": 1.6, "speed": 1.4 },
+      "anchor": { "type": "room_wall_top", "room": "Navigation", "normX": 0.35, "offsetY": 0.24 }
     },
     {
       "id": "navigation_lights",
       "room": "Navigation",
       "sprite": "string_lights_0.png",
-      "x": 16.9,
+      "x": 17.0,
       "y": -2.5,
-      "scale": 0.88,
+      "scale": 0.84,
       "rotation": 0.0,
       "layer": "foreground",
-      "sortingOrderOffset": 1,
+      "sortingOrderOffset": 2,
       "pivotX": 0.5,
       "pivotY": 0.5,
       "animation": {
         "type": "frames",
-        "frames": [
-          "string_lights_0.png",
-          "string_lights_1.png",
-          "string_lights_2.png"
-        ],
+        "frames": ["string_lights_0.png", "string_lights_1.png", "string_lights_2.png"],
         "fps": 2.5
-      }
+      },
+      "anchor": { "type": "room_wall_top", "room": "Navigation", "normX": 0.65, "offsetY": 0.18 }
     },
     {
       "id": "navigation_snowdrift",
       "room": "Navigation",
       "sprite": "snowdrift.png",
-      "x": 15.9,
+      "x": 15.8,
       "y": -5.6,
-      "scale": 0.8,
+      "scale": 0.78,
       "rotation": 0.0,
       "layer": "background",
-      "sortingOrderOffset": 0,
+      "sortingOrderOffset": 1,
       "pivotX": 0.5,
       "pivotY": 0.5,
-      "animation": {
-        "type": "none"
-      }
+      "animation": { "type": "none" },
+      "anchor": { "type": "room_corner", "room": "Navigation", "corner": "bottom_left", "requireWalkable": true, "clearanceRadius": 0.45 }
     },
     {
       "id": "navigation_icicles",
       "room": "Navigation",
       "sprite": "icicles.png",
-      "x": 17.6,
+      "x": 17.8,
       "y": -2.4,
-      "scale": 0.8,
+      "scale": 0.78,
       "rotation": 0.0,
       "layer": "foreground",
-      "sortingOrderOffset": 0,
+      "sortingOrderOffset": 1,
       "pivotX": 0.5,
       "pivotY": 0.85,
-      "animation": {
-        "type": "twinkle",
-        "amplitude": 0.12,
-        "speed": 2.1
-      }
+      "animation": { "type": "twinkle", "amplitude": 0.12, "speed": 2.1 },
+      "anchor": { "type": "room_wall_top", "room": "Navigation", "normX": 0.82, "offsetY": 0.12 }
     },
     {
       "id": "medbay_wreath",
       "room": "MedBay",
       "sprite": "wreath.png",
       "x": -9.5,
-      "y": -1.9,
-      "scale": 0.75,
+      "y": -1.7,
+      "scale": 0.72,
       "rotation": 0.0,
       "layer": "foreground",
-      "sortingOrderOffset": 0,
+      "sortingOrderOffset": 2,
       "pivotX": 0.5,
       "pivotY": 0.5,
-      "animation": {
-        "type": "sway",
-        "amplitude": 1.6,
-        "speed": 1.3
-      }
+      "animation": { "type": "sway", "amplitude": 1.6, "speed": 1.3 },
+      "anchor": { "type": "room_wall_top", "room": "MedBay", "normX": 0.35, "offsetY": 0.24 }
     },
     {
       "id": "medbay_lights",
@@ -421,37 +376,33 @@
       "sprite": "string_lights_0.png",
       "x": -8.2,
       "y": -1.7,
-      "scale": 0.9,
+      "scale": 0.88,
       "rotation": 0.0,
       "layer": "foreground",
-      "sortingOrderOffset": 1,
+      "sortingOrderOffset": 2,
       "pivotX": 0.5,
       "pivotY": 0.5,
       "animation": {
         "type": "frames",
-        "frames": [
-          "string_lights_0.png",
-          "string_lights_1.png",
-          "string_lights_2.png"
-        ],
+        "frames": ["string_lights_0.png", "string_lights_1.png", "string_lights_2.png"],
         "fps": 2.5
-      }
+      },
+      "anchor": { "type": "room_wall_top", "room": "MedBay", "normX": 0.68, "offsetY": 0.18 }
     },
     {
       "id": "medbay_presents",
       "room": "MedBay",
       "sprite": "wrapped_presents.png",
-      "x": -9.8,
-      "y": -4.7,
-      "scale": 0.8,
+      "x": -7.4,
+      "y": -2.6,
+      "scale": 0.78,
       "rotation": 0.0,
       "layer": "ysort",
       "sortingOrderOffset": 0,
       "pivotX": 0.5,
       "pivotY": 0.2,
-      "animation": {
-        "type": "none"
-      }
+      "animation": { "type": "none" },
+      "anchor": { "type": "room_corner", "room": "MedBay", "corner": "top_right", "requireWalkable": true, "clearanceRadius": 0.5 }
     },
     {
       "id": "medbay_snowdrift",
@@ -459,55 +410,48 @@
       "sprite": "snowdrift.png",
       "x": -7.6,
       "y": -5.1,
-      "scale": 0.8,
+      "scale": 0.78,
       "rotation": 0.0,
       "layer": "background",
-      "sortingOrderOffset": 0,
+      "sortingOrderOffset": 1,
       "pivotX": 0.5,
       "pivotY": 0.5,
-      "animation": {
-        "type": "none"
-      }
+      "animation": { "type": "none" },
+      "anchor": { "type": "room_corner", "room": "MedBay", "corner": "bottom_right", "requireWalkable": true, "clearanceRadius": 0.45 }
     },
     {
       "id": "electrical_lights",
       "room": "Electrical",
       "sprite": "string_lights_0.png",
       "x": -8.6,
-      "y": -7.8,
-      "scale": 0.9,
+      "y": -7.6,
+      "scale": 0.88,
       "rotation": 0.0,
       "layer": "foreground",
-      "sortingOrderOffset": 1,
+      "sortingOrderOffset": 2,
       "pivotX": 0.5,
       "pivotY": 0.5,
       "animation": {
         "type": "frames",
-        "frames": [
-          "string_lights_0.png",
-          "string_lights_1.png",
-          "string_lights_2.png"
-        ],
+        "frames": ["string_lights_0.png", "string_lights_1.png", "string_lights_2.png"],
         "fps": 2.5
-      }
+      },
+      "anchor": { "type": "room_wall_top", "room": "Electrical", "normX": 0.42, "offsetY": 0.2 }
     },
     {
       "id": "electrical_icicles",
       "room": "Electrical",
       "sprite": "icicles.png",
       "x": -6.8,
-      "y": -7.7,
-      "scale": 0.85,
+      "y": -7.6,
+      "scale": 0.82,
       "rotation": 0.0,
       "layer": "foreground",
-      "sortingOrderOffset": 0,
+      "sortingOrderOffset": 1,
       "pivotX": 0.5,
       "pivotY": 0.85,
-      "animation": {
-        "type": "twinkle",
-        "amplitude": 0.12,
-        "speed": 2.2
-      }
+      "animation": { "type": "twinkle", "amplitude": 0.12, "speed": 2.2 },
+      "anchor": { "type": "room_wall_top", "room": "Electrical", "normX": 0.75, "offsetY": 0.12 }
     },
     {
       "id": "electrical_presents",
@@ -515,15 +459,14 @@
       "sprite": "wrapped_presents.png",
       "x": -9.4,
       "y": -11.4,
-      "scale": 0.8,
+      "scale": 0.78,
       "rotation": 0.0,
       "layer": "ysort",
       "sortingOrderOffset": 0,
       "pivotX": 0.5,
       "pivotY": 0.2,
-      "animation": {
-        "type": "none"
-      }
+      "animation": { "type": "none" },
+      "anchor": { "type": "room_corner", "room": "Electrical", "corner": "bottom_left", "requireWalkable": true, "clearanceRadius": 0.5 }
     },
     {
       "id": "electrical_snowdrift",
@@ -531,15 +474,14 @@
       "sprite": "snowdrift.png",
       "x": -6.7,
       "y": -11.9,
-      "scale": 0.82,
+      "scale": 0.8,
       "rotation": 0.0,
       "layer": "background",
-      "sortingOrderOffset": 0,
+      "sortingOrderOffset": 1,
       "pivotX": 0.5,
       "pivotY": 0.5,
-      "animation": {
-        "type": "none"
-      }
+      "animation": { "type": "none" },
+      "anchor": { "type": "room_corner", "room": "Electrical", "corner": "bottom_right", "requireWalkable": true, "clearanceRadius": 0.45 }
     },
     {
       "id": "storage_tree",
@@ -547,85 +489,410 @@
       "sprite": "christmas_tree.png",
       "x": -3.6,
       "y": -10.8,
-      "scale": 0.92,
+      "scale": 0.9,
       "rotation": 0.0,
       "layer": "ysort",
       "sortingOrderOffset": 0,
       "pivotX": 0.5,
       "pivotY": 0.12,
-      "animation": {
-        "type": "sway",
-        "amplitude": 1.4,
-        "speed": 1.5
-      }
+      "animation": { "type": "sway", "amplitude": 1.4, "speed": 1.5 },
+      "anchor": { "type": "room_corner", "room": "Storage", "corner": "top_left", "requireWalkable": true, "clearanceRadius": 0.55 }
     },
     {
       "id": "storage_presents",
       "room": "Storage",
       "sprite": "wrapped_presents.png",
-      "x": -2.4,
-      "y": -11.3,
-      "scale": 0.85,
+      "x": -1.5,
+      "y": -14.2,
+      "scale": 0.82,
       "rotation": 0.0,
       "layer": "ysort",
       "sortingOrderOffset": 0,
       "pivotX": 0.5,
       "pivotY": 0.2,
-      "animation": {
-        "type": "none"
-      }
+      "animation": { "type": "none" },
+      "anchor": { "type": "console", "room": "Storage", "consoleIndex": 0, "offsetX": 0.9, "offsetY": -0.2, "requireWalkable": true, "clearanceRadius": 0.5 }
     },
     {
       "id": "storage_wreath",
       "room": "Storage",
       "sprite": "wreath.png",
-      "x": -1.6,
-      "y": -9.8,
-      "scale": 0.78,
+      "x": -1.8,
+      "y": -9.4,
+      "scale": 0.76,
       "rotation": 0.0,
       "layer": "foreground",
-      "sortingOrderOffset": 0,
+      "sortingOrderOffset": 2,
       "pivotX": 0.5,
       "pivotY": 0.5,
-      "animation": {
-        "type": "sway",
-        "amplitude": 1.8,
-        "speed": 1.4
-      }
+      "animation": { "type": "sway", "amplitude": 1.8, "speed": 1.4 },
+      "anchor": { "type": "room_wall_top", "room": "Storage", "normX": 0.45, "offsetY": 0.24 }
     },
     {
       "id": "storage_snowdrift",
       "room": "Storage",
       "sprite": "snowdrift.png",
-      "x": 0.2,
-      "y": -15.7,
-      "scale": 0.9,
+      "x": 0.4,
+      "y": -15.6,
+      "scale": 0.86,
       "rotation": 0.0,
       "layer": "background",
-      "sortingOrderOffset": 0,
+      "sortingOrderOffset": 1,
       "pivotX": 0.5,
       "pivotY": 0.5,
-      "animation": {
-        "type": "none"
-      }
+      "animation": { "type": "none" },
+      "anchor": { "type": "room_corner", "room": "Storage", "corner": "bottom_right", "requireWalkable": true, "clearanceRadius": 0.48 }
     },
     {
       "id": "storage_icicles",
       "room": "Storage",
       "sprite": "icicles.png",
       "x": -0.2,
-      "y": -9.7,
-      "scale": 0.9,
+      "y": -9.4,
+      "scale": 0.86,
       "rotation": 0.0,
       "layer": "foreground",
-      "sortingOrderOffset": 0,
+      "sortingOrderOffset": 1,
       "pivotX": 0.5,
       "pivotY": 0.85,
+      "animation": { "type": "twinkle", "amplitude": 0.12, "speed": 2.0 },
+      "anchor": { "type": "room_wall_top", "room": "Storage", "normX": 0.72, "offsetY": 0.12 }
+    },
+    {
+      "id": "o2_wreath",
+      "room": "O2",
+      "sprite": "wreath.png",
+      "x": 6.8,
+      "y": -2.4,
+      "scale": 0.68,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 2,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": { "type": "sway", "amplitude": 1.6, "speed": 1.4 },
+      "anchor": { "type": "room_wall_top", "room": "O2", "normX": 0.5, "offsetY": 0.22 }
+    },
+    {
+      "id": "o2_snowdrift",
+      "room": "O2",
+      "sprite": "snowdrift.png",
+      "x": 7.6,
+      "y": -4.8,
+      "scale": 0.74,
+      "rotation": 0.0,
+      "layer": "background",
+      "sortingOrderOffset": 1,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": { "type": "none" },
+      "anchor": { "type": "room_corner", "room": "O2", "corner": "bottom_right", "requireWalkable": true, "clearanceRadius": 0.45 }
+    },
+    {
+      "id": "shields_lights",
+      "room": "Shields",
+      "sprite": "string_lights_0.png",
+      "x": 9.2,
+      "y": -9.8,
+      "scale": 0.88,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 2,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
       "animation": {
-        "type": "twinkle",
-        "amplitude": 0.12,
-        "speed": 2.0
-      }
+        "type": "frames",
+        "frames": ["string_lights_0.png", "string_lights_1.png", "string_lights_2.png"],
+        "fps": 2.4
+      },
+      "anchor": { "type": "room_wall_top", "room": "Shields", "normX": 0.5, "offsetY": 0.2 }
+    },
+    {
+      "id": "shields_tree",
+      "room": "Shields",
+      "sprite": "christmas_tree.png",
+      "x": 7.8,
+      "y": -11.0,
+      "scale": 0.82,
+      "rotation": 0.0,
+      "layer": "ysort",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.12,
+      "animation": { "type": "sway", "amplitude": 1.3, "speed": 1.5 },
+      "anchor": { "type": "room_corner", "room": "Shields", "corner": "top_left", "requireWalkable": true, "clearanceRadius": 0.52 }
+    },
+    {
+      "id": "comms_wreath",
+      "room": "Comms",
+      "sprite": "wreath.png",
+      "x": 4.0,
+      "y": -13.8,
+      "scale": 0.7,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 2,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": { "type": "sway", "amplitude": 1.6, "speed": 1.4 },
+      "anchor": { "type": "room_wall_top", "room": "Comms", "normX": 0.5, "offsetY": 0.22 }
+    },
+    {
+      "id": "comms_presents",
+      "room": "Comms",
+      "sprite": "wrapped_presents.png",
+      "x": 5.4,
+      "y": -16.0,
+      "scale": 0.75,
+      "rotation": 0.0,
+      "layer": "ysort",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.2,
+      "animation": { "type": "none" },
+      "anchor": { "type": "room_corner", "room": "Comms", "corner": "bottom_right", "requireWalkable": true, "clearanceRadius": 0.48 }
+    },
+    {
+      "id": "security_lights",
+      "room": "Security",
+      "sprite": "string_lights_0.png",
+      "x": -13.8,
+      "y": -3.2,
+      "scale": 0.85,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 2,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "frames",
+        "frames": ["string_lights_0.png", "string_lights_1.png", "string_lights_2.png"],
+        "fps": 2.4
+      },
+      "anchor": { "type": "room_wall_top", "room": "Security", "normX": 0.5, "offsetY": 0.2 }
+    },
+    {
+      "id": "security_snowdrift",
+      "room": "Security",
+      "sprite": "snowdrift.png",
+      "x": -12.8,
+      "y": -6.2,
+      "scale": 0.75,
+      "rotation": 0.0,
+      "layer": "background",
+      "sortingOrderOffset": 1,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": { "type": "none" },
+      "anchor": { "type": "room_corner", "room": "Security", "corner": "bottom_right", "requireWalkable": true, "clearanceRadius": 0.45 }
+    },
+    {
+      "id": "upper_engine_wreath",
+      "room": "UpperEngine",
+      "sprite": "wreath.png",
+      "x": -16.8,
+      "y": 3.0,
+      "scale": 0.72,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 2,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": { "type": "sway", "amplitude": 1.6, "speed": 1.4 },
+      "anchor": { "type": "room_wall_top", "room": "UpperEngine", "normX": 0.5, "offsetY": 0.24 }
+    },
+    {
+      "id": "upper_engine_tree",
+      "room": "UpperEngine",
+      "sprite": "christmas_tree.png",
+      "x": -18.0,
+      "y": 1.8,
+      "scale": 0.84,
+      "rotation": 0.0,
+      "layer": "ysort",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.12,
+      "animation": { "type": "sway", "amplitude": 1.3, "speed": 1.5 },
+      "anchor": { "type": "room_corner", "room": "UpperEngine", "corner": "top_left", "requireWalkable": true, "clearanceRadius": 0.55 }
+    },
+    {
+      "id": "lower_engine_lights",
+      "room": "LowerEngine",
+      "sprite": "string_lights_0.png",
+      "x": -16.8,
+      "y": -9.8,
+      "scale": 0.88,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 2,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "frames",
+        "frames": ["string_lights_0.png", "string_lights_1.png", "string_lights_2.png"],
+        "fps": 2.4
+      },
+      "anchor": { "type": "room_wall_top", "room": "LowerEngine", "normX": 0.5, "offsetY": 0.22 }
+    },
+    {
+      "id": "lower_engine_presents",
+      "room": "LowerEngine",
+      "sprite": "wrapped_presents.png",
+      "x": -18.0,
+      "y": -13.0,
+      "scale": 0.78,
+      "rotation": 0.0,
+      "layer": "ysort",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.2,
+      "animation": { "type": "none" },
+      "anchor": { "type": "room_corner", "room": "LowerEngine", "corner": "bottom_left", "requireWalkable": true, "clearanceRadius": 0.52 }
+    },
+    {
+      "id": "reactor_icicles",
+      "room": "Reactor",
+      "sprite": "icicles.png",
+      "x": -21.0,
+      "y": -3.2,
+      "scale": 0.82,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 2,
+      "pivotX": 0.5,
+      "pivotY": 0.85,
+      "animation": { "type": "twinkle", "amplitude": 0.14, "speed": 2.0 },
+      "anchor": { "type": "room_wall_top", "room": "Reactor", "normX": 0.5, "offsetY": 0.16 }
+    },
+    {
+      "id": "reactor_snowdrift",
+      "room": "Reactor",
+      "sprite": "snowdrift.png",
+      "x": -20.5,
+      "y": -7.8,
+      "scale": 0.78,
+      "rotation": 0.0,
+      "layer": "background",
+      "sortingOrderOffset": 1,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": { "type": "none" },
+      "anchor": { "type": "room_corner", "room": "Reactor", "corner": "bottom_right", "requireWalkable": true, "clearanceRadius": 0.48 }
+    },
+    {
+      "id": "christmas_hallway_caf_weapons",
+      "room": "Hallways",
+      "sprite": "string_lights_0.png",
+      "x": 5.5,
+      "y": 1.4,
+      "scale": 0.84,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 2,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "frames",
+        "frames": ["string_lights_0.png", "string_lights_1.png", "string_lights_2.png"],
+        "fps": 2.3
+      },
+      "anchor": { "type": "hallway_midpoint", "room": "Cafeteria", "targetRoom": "Weapons", "offsetY": 0.35 }
+    },
+    {
+      "id": "christmas_hallway_caf_medbay",
+      "room": "Hallways",
+      "sprite": "string_lights_0.png",
+      "x": -7.2,
+      "y": 1.2,
+      "scale": 0.84,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 2,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "frames",
+        "frames": ["string_lights_0.png", "string_lights_1.png", "string_lights_2.png"],
+        "fps": 2.3
+      },
+      "anchor": { "type": "hallway_midpoint", "room": "Cafeteria", "targetRoom": "MedBay", "offsetY": 0.35 }
+    },
+    {
+      "id": "christmas_hallway_caf_storage",
+      "room": "Hallways",
+      "sprite": "string_lights_0.png",
+      "x": -1.2,
+      "y": -5.5,
+      "scale": 0.84,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 2,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "frames",
+        "frames": ["string_lights_0.png", "string_lights_1.png", "string_lights_2.png"],
+        "fps": 2.3
+      },
+      "anchor": { "type": "hallway_midpoint", "room": "Cafeteria", "targetRoom": "Storage", "offsetY": 0.25 }
+    },
+    {
+      "id": "christmas_hallway_storage_electrical",
+      "room": "Hallways",
+      "sprite": "string_lights_0.png",
+      "x": -5.8,
+      "y": -11.8,
+      "scale": 0.82,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 2,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "frames",
+        "frames": ["string_lights_0.png", "string_lights_1.png", "string_lights_2.png"],
+        "fps": 2.3
+      },
+      "anchor": { "type": "hallway_midpoint", "room": "Storage", "targetRoom": "Electrical", "offsetY": 0.3 }
+    },
+    {
+      "id": "christmas_hallway_weapons_nav",
+      "room": "Hallways",
+      "sprite": "string_lights_0.png",
+      "x": 12.2,
+      "y": -3.6,
+      "scale": 0.82,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 2,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "frames",
+        "frames": ["string_lights_0.png", "string_lights_1.png", "string_lights_2.png"],
+        "fps": 2.3
+      },
+      "anchor": { "type": "hallway_midpoint", "room": "Weapons", "targetRoom": "Navigation", "offsetY": 0.3 }
+    },
+    {
+      "id": "christmas_hallway_upper_security",
+      "room": "Hallways",
+      "sprite": "string_lights_0.png",
+      "x": -15.2,
+      "y": -1.8,
+      "scale": 0.82,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 2,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "frames",
+        "frames": ["string_lights_0.png", "string_lights_1.png", "string_lights_2.png"],
+        "fps": 2.3
+      },
+      "anchor": { "type": "hallway_midpoint", "room": "UpperEngine", "targetRoom": "Security", "offsetY": 0.3 }
     }
   ]
 }

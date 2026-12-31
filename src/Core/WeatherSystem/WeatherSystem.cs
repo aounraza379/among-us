@@ -54,6 +54,15 @@ namespace AmongUsChristmasTheme.Core.WeatherSystem
             new(255, 248, 210, 245),  // Bright White-Gold
         };
 
+        private static readonly Color32[] SnowSparklePalette =
+        {
+            new(255, 255, 255, 240),  // Pure Snow White
+            new(190, 238, 255, 235),  // Glacier Ice Blue
+            new(225, 245, 255, 235),  // Frost Mist
+            new(255, 236, 175, 230),  // Warm Holiday Gold Sparkle
+            new(165, 224, 255, 230),  // Winter Sky Cyan
+        };
+
         private readonly List<Vector3> _fireworkAnchors = new();
 
         private GameObject? _weatherRoot;
@@ -104,6 +113,21 @@ namespace AmongUsChristmasTheme.Core.WeatherSystem
                 out _weatherRoot,
                 out _particleSystem,
                 out _snowMaterial);
+
+            if (_burstRoot == null || _burstSystem == null)
+            {
+                CreateParticleEmitter(
+                    BurstObjectName,
+                    MaxBurstParticles,
+                    BurstSortingOrder,
+                    2.2f,
+                    0.15f,
+                    snowflakeTexture,
+                    log,
+                    out _burstRoot,
+                    out _burstSystem,
+                    out _burstMaterial);
+            }
 
             _emitAccumulator = 0f;
             ApplySnowState();
@@ -245,6 +269,117 @@ namespace AmongUsChristmasTheme.Core.WeatherSystem
                 Color32 color = ConfettiPalette[i % ConfettiPalette.Length];
 
                 _burstSystem.Emit(pos, vel, size, lifetime, color);
+            }
+        }
+
+        public void TriggerSnowSparkleBurst(Vector3 worldPosition, int count = 36)
+        {
+            if (_burstSystem == null)
+            {
+                return;
+            }
+
+            if (_burstRoot != null && !_burstRoot.activeSelf)
+            {
+                _burstRoot.SetActive(true);
+            }
+
+            if (!_burstSystem.isPlaying)
+            {
+                _burstSystem.Play();
+            }
+
+            int remaining = MaxBurstParticles - _burstSystem.particleCount;
+            if (remaining <= 0)
+            {
+                return;
+            }
+
+            int toEmit = count > remaining ? remaining : count;
+            for (int i = 0; i < toEmit; i++)
+            {
+                float angle = UnityEngine.Random.Range(0f, Mathf.PI * 2f);
+                float speed = UnityEngine.Random.Range(0.9f, 3.4f);
+                var pos = new Vector3(
+                    worldPosition.x + UnityEngine.Random.Range(-0.25f, 0.25f),
+                    worldPosition.y + UnityEngine.Random.Range(-0.15f, 0.25f),
+                    -0.08f);
+                var vel = new Vector3(
+                    Mathf.Cos(angle) * speed,
+                    Mathf.Sin(angle) * speed + 0.35f,
+                    0f);
+                float size = UnityEngine.Random.Range(0.10f, 0.19f);
+                float lifetime = UnityEngine.Random.Range(1.0f, 2.0f);
+                Color32 color = SnowSparklePalette[i % SnowSparklePalette.Length];
+
+                _burstSystem.Emit(pos, vel, size, lifetime, color);
+            }
+        }
+
+        public void TriggerGrandFinaleFireworks(Vector3 fallbackCenter)
+        {
+            if (_fireworkSystem == null)
+            {
+                return;
+            }
+
+            if (_fireworkRoot != null && !_fireworkRoot.activeSelf)
+            {
+                _fireworkRoot.SetActive(true);
+            }
+
+            if (!_fireworkSystem.isPlaying)
+            {
+                _fireworkSystem.Play();
+            }
+
+            if (_fireworkAnchors.Count > 0)
+            {
+                for (int a = 0; a < _fireworkAnchors.Count; a++)
+                {
+                    EmitFireworkBurstAt(_fireworkAnchors[a], 22);
+                }
+            }
+            else
+            {
+                EmitFireworkBurstAt(new Vector3(fallbackCenter.x - 3.0f, fallbackCenter.y + 1.8f, 0.5f), 24);
+                EmitFireworkBurstAt(new Vector3(fallbackCenter.x, fallbackCenter.y + 2.4f, 0.5f), 26);
+                EmitFireworkBurstAt(new Vector3(fallbackCenter.x + 3.0f, fallbackCenter.y + 1.8f, 0.5f), 24);
+            }
+        }
+
+        private void EmitFireworkBurstAt(Vector3 anchor, int desiredRays)
+        {
+            if (_fireworkSystem == null)
+            {
+                return;
+            }
+
+            int remaining = MaxFireworkParticles - _fireworkSystem.particleCount;
+            if (remaining < 10)
+            {
+                return;
+            }
+
+            var center = new Vector3(
+                anchor.x + UnityEngine.Random.Range(-0.9f, 0.9f),
+                anchor.y + UnityEngine.Random.Range(-0.5f, 0.7f),
+                0.5f);
+
+            Color32 primary = FireworkPalette[UnityEngine.Random.Range(0, FireworkPalette.Length)];
+            Color32 secondary = FireworkPalette[UnityEngine.Random.Range(0, FireworkPalette.Length)];
+            int rays = remaining < desiredRays ? remaining : desiredRays;
+
+            for (int i = 0; i < rays; i++)
+            {
+                float angle = (i / (float)rays) * Mathf.PI * 2f + UnityEngine.Random.Range(-0.08f, 0.08f);
+                float speed = UnityEngine.Random.Range(1.0f, 2.5f);
+                var vel = new Vector3(Mathf.Cos(angle) * speed, Mathf.Sin(angle) * speed, 0f);
+                float size = UnityEngine.Random.Range(0.12f, 0.22f);
+                float lifetime = UnityEngine.Random.Range(1.1f, 1.95f);
+                Color32 col = (i % 3 == 0) ? secondary : primary;
+
+                _fireworkSystem.Emit(center, vel, size, lifetime, col);
             }
         }
 

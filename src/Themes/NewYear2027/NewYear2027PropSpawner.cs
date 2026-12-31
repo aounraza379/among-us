@@ -194,7 +194,32 @@ public static class NewYear2027PropSpawner
             Animation = new PropAnimationConfig { Type = "sway", Amplitude = 2.2f, Speed = 1.4f }
         }, anchors.TopRightCorner, context) ? 1 : 0;
 
-        // 5. Subtle gold star floor decal at Dropship center (background layer).
+        // 5. VIP stanchion / party barrel & firework crate accents in bottom corners (YSort base pivot).
+        spawnedCount += SpawnSinglePropAt(root.transform, new PropPlacementConfig
+        {
+            Id = "ny2027_lobby_party_barrel_bl",
+            Room = "Dropship",
+            Sprite = "ny2027_party_barrel.png",
+            Scale = 0.72f,
+            Layer = "ysort",
+            SortingOrderOffset = 0,
+            PivotX = 0.5f,
+            PivotY = 0.15f
+        }, anchors.BottomLeftCorner, context) ? 1 : 0;
+
+        spawnedCount += SpawnSinglePropAt(root.transform, new PropPlacementConfig
+        {
+            Id = "ny2027_lobby_firework_crates_br",
+            Room = "Dropship",
+            Sprite = "ny2027_firework_crates.png",
+            Scale = 0.72f,
+            Layer = "ysort",
+            SortingOrderOffset = 0,
+            PivotX = 0.5f,
+            PivotY = 0.15f
+        }, anchors.BottomRightCorner, context) ? 1 : 0;
+
+        // 6. Subtle gold star floor decal at Dropship center (background layer).
         spawnedCount += SpawnSinglePropAt(root.transform, new PropPlacementConfig
         {
             Id = "ny2027_lobby_center_star",
@@ -207,10 +232,12 @@ public static class NewYear2027PropSpawner
             PivotY = 0.5f
         }, anchors.Center, context) ? 1 : 0;
 
-        // Register distant lobby space fireworks outside the Dropship window area.
+        // Register distant lobby space fireworks outside the Dropship window arcs.
         context.Weather.ClearFireworkAnchors();
-        context.Weather.RegisterFireworkAnchor(new Vector3(anchors.Center.x - 4.2f, anchors.TopWallCenter.y + 1.8f, 0.5f));
-        context.Weather.RegisterFireworkAnchor(new Vector3(anchors.Center.x + 4.2f, anchors.TopWallCenter.y + 1.8f, 0.5f));
+        context.Weather.RegisterFireworkAnchor(new Vector3(anchors.Center.x - 4.4f, anchors.TopWallCenter.y + 1.8f, 0.5f));
+        context.Weather.RegisterFireworkAnchor(new Vector3(anchors.Center.x + 4.4f, anchors.TopWallCenter.y + 1.8f, 0.5f));
+        context.Weather.RegisterFireworkAnchor(new Vector3(anchors.Center.x - 2.0f, anchors.TopWallCenter.y + 2.4f, 0.5f));
+        context.Weather.RegisterFireworkAnchor(new Vector3(anchors.Center.x + 2.0f, anchors.TopWallCenter.y + 2.4f, 0.5f));
 
         themeManager.SpawnedPropCount = spawnedCount;
         context.Log.LogInfo($"NewYear2027PropSpawner spawned {spawnedCount} VIP Countdown Lounge prop(s) in Dropship Lobby.");
@@ -264,7 +291,22 @@ public static class NewYear2027PropSpawner
         renderer.sortingOrder = DepthSortUtility.CalculateSortingOrder(layer, prop.SortingOrderOffset);
 
         RegisterPropAnimation(propGo.transform, renderer, prop, context);
+
+        if (IsLuminousNewYearSprite(prop.Sprite))
+        {
+            context.Animations.RegisterLuminous(renderer);
+        }
+
         return true;
+    }
+
+    private static bool IsLuminousNewYearSprite(string spriteName)
+    {
+        return spriteName.StartsWith("ny2027_string_lights", StringComparison.OrdinalIgnoreCase)
+            || spriteName.StartsWith("ny2027_disco_ball", StringComparison.OrdinalIgnoreCase)
+            || spriteName.Equals("ny2027_wall_plaque.png", StringComparison.OrdinalIgnoreCase)
+            || spriteName.Equals("ny2027_marquee_2027.png", StringComparison.OrdinalIgnoreCase)
+            || spriteName.Equals("ny2027_banner.png", StringComparison.OrdinalIgnoreCase);
     }
 
     private static void RegisterPropAnimation(

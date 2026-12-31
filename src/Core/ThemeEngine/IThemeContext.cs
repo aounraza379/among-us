@@ -26,6 +26,8 @@ namespace AmongUsChristmasTheme.Core.AnimationController
         void RegisterFrameSequence(SpriteRenderer renderer, Sprite[] frames, float fps);
         void RegisterSway(Transform target, float baseRotationZ, float amplitude, float speed);
         void RegisterTwinkle(SpriteRenderer renderer, float amplitude, float speed);
+        void RegisterLuminous(SpriteRenderer renderer);
+        void SetSabotageLightsActive(bool active);
         void Clear();
     }
 }
@@ -44,6 +46,8 @@ namespace AmongUsChristmasTheme.Core.WeatherSystem
         void EnsureNewYearInitialized(Texture2D? confettiTexture, Texture2D? sparkleTexture, ManualLogSource? log = null);
         void SetNewYearEffectsEnabled(bool enabled);
         void TriggerConfettiBurst(Vector3 worldPosition, int count = 42);
+        void TriggerSnowSparkleBurst(Vector3 worldPosition, int count = 36);
+        void TriggerGrandFinaleFireworks(Vector3 fallbackCenter);
         void RegisterFireworkAnchor(Vector3 worldPosition);
         void ClearFireworkAnchors();
         void UpdateCameraFollow();

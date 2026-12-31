@@ -59,6 +59,7 @@ public sealed class NoRuntimeDiskIoTests
         "UpdateFrameAnimations",
         "UpdateSwayAnimations",
         "UpdateTwinkleAnimations",
+        "UpdateLuminousGlow",
     };
 
     private static readonly HashSet<string> ForbiddenHotPathTypes = new(StringComparer.Ordinal)
@@ -73,6 +74,8 @@ public sealed class NoRuntimeDiskIoTests
         "SkeldPropSpawner",
         "NewYear2027PropSpawner",
         "SceneAnchorResolver",
+        "SabotageDetector",
+        "MidnightCountdownState",
         "AnimationController",
         "WeatherSystem",
         "DebugInspector",

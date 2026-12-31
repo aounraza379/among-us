@@ -55,6 +55,25 @@
       "anchor": { "type": "meeting_table", "room": "Cafeteria", "offsetX": 0.0, "offsetY": 0.55 }
     },
     {
+      "id": "ny2027_cafeteria_table_garland",
+      "room": "Cafeteria",
+      "sprite": "ny2027_string_lights_0.png",
+      "x": -1.0,
+      "y": 2.3,
+      "scale": 0.82,
+      "rotation": 0.0,
+      "layer": "foreground",
+      "sortingOrderOffset": 5,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": {
+        "type": "frames",
+        "frames": ["ny2027_string_lights_0.png", "ny2027_string_lights_1.png", "ny2027_string_lights_2.png"],
+        "fps": 2.6
+      },
+      "anchor": { "type": "meeting_table", "room": "Cafeteria", "offsetX": 0.0, "offsetY": 1.15 }
+    },
+    {
       "id": "ny2027_cafeteria_lights_left",
       "room": "Cafeteria",
       "sprite": "ny2027_string_lights_0.png",
@@ -123,6 +142,21 @@
       "anchor": { "type": "meeting_table", "room": "Cafeteria", "offsetX": 2.25, "offsetY": -0.1, "requireWalkable": true, "clearanceRadius": 0.35 }
     },
     {
+      "id": "ny2027_cafeteria_table_star_bottom",
+      "room": "Cafeteria",
+      "sprite": "ny2027_star_decal.png",
+      "x": -1.0,
+      "y": -0.8,
+      "scale": 0.66,
+      "rotation": 0.0,
+      "layer": "background",
+      "sortingOrderOffset": 1,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": { "type": "none" },
+      "anchor": { "type": "meeting_table", "room": "Cafeteria", "offsetX": 0.0, "offsetY": -2.05, "requireWalkable": true, "clearanceRadius": 0.35 }
+    },
+    {
       "id": "ny2027_cafeteria_balloons_tl",
       "room": "Cafeteria",
       "sprite": "ny2027_balloons.png",
@@ -151,6 +185,51 @@
       "pivotY": 0.12,
       "animation": { "type": "sway", "amplitude": 2.4, "speed": 1.5 },
       "anchor": { "type": "room_corner", "room": "Cafeteria", "corner": "top_right", "requireWalkable": true, "clearanceRadius": 0.55 }
+    },
+    {
+      "id": "ny2027_cafeteria_balloons_br",
+      "room": "Cafeteria",
+      "sprite": "ny2027_balloons.png",
+      "x": 3.2,
+      "y": -1.8,
+      "scale": 0.8,
+      "rotation": 0.0,
+      "layer": "ysort",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.12,
+      "animation": { "type": "sway", "amplitude": 2.2, "speed": 1.45 },
+      "anchor": { "type": "room_corner", "room": "Cafeteria", "corner": "bottom_right", "requireWalkable": true, "clearanceRadius": 0.55 }
+    },
+    {
+      "id": "ny2027_cafeteria_window_sparkle_left",
+      "room": "Cafeteria",
+      "sprite": "ny2027_sparkle.png",
+      "x": -2.6,
+      "y": 6.1,
+      "scale": 0.68,
+      "rotation": 0.0,
+      "layer": "background",
+      "sortingOrderOffset": -20,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": { "type": "twinkle", "amplitude": 0.45, "speed": 2.5 },
+      "anchor": { "type": "space_window", "room": "Cafeteria", "offsetX": -1.6, "offsetY": 1.4 }
+    },
+    {
+      "id": "ny2027_cafeteria_window_sparkle_right",
+      "room": "Cafeteria",
+      "sprite": "ny2027_sparkle.png",
+      "x": 0.8,
+      "y": 6.1,
+      "scale": 0.68,
+      "rotation": 0.0,
+      "layer": "background",
+      "sortingOrderOffset": -20,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": { "type": "twinkle", "amplitude": 0.45, "speed": 2.8 },
+      "anchor": { "type": "space_window", "room": "Cafeteria", "offsetX": 1.6, "offsetY": 1.4 }
     },
     {
       "id": "ny2027_storage_plaque",
@@ -408,6 +487,21 @@
       "anchor": { "type": "room_wall_top", "room": "O2", "normX": 0.5, "offsetY": 0.22 }
     },
     {
+      "id": "ny2027_o2_star_decal",
+      "room": "O2",
+      "sprite": "ny2027_star_decal.png",
+      "x": 7.6,
+      "y": -4.8,
+      "scale": 0.58,
+      "rotation": 0.0,
+      "layer": "background",
+      "sortingOrderOffset": 1,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": { "type": "none" },
+      "anchor": { "type": "room_corner", "room": "O2", "corner": "bottom_right", "requireWalkable": true, "clearanceRadius": 0.45 }
+    },
+    {
       "id": "ny2027_shields_plaque",
       "room": "Shields",
       "sprite": "ny2027_wall_plaque.png",
@@ -453,6 +547,21 @@
       "anchor": { "type": "room_wall_top", "room": "Comms", "normX": 0.5, "offsetY": 0.22 }
     },
     {
+      "id": "ny2027_comms_party_barrel",
+      "room": "Comms",
+      "sprite": "ny2027_party_barrel.png",
+      "x": 5.4,
+      "y": -16.0,
+      "scale": 0.74,
+      "rotation": 0.0,
+      "layer": "ysort",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.15,
+      "animation": { "type": "none" },
+      "anchor": { "type": "room_corner", "room": "Comms", "corner": "bottom_right", "requireWalkable": true, "clearanceRadius": 0.5 }
+    },
+    {
       "id": "ny2027_security_plaque",
       "room": "Security",
       "sprite": "ny2027_wall_plaque.png",
@@ -466,6 +575,21 @@
       "pivotY": 0.5,
       "animation": { "type": "twinkle", "amplitude": 0.08, "speed": 1.6 },
       "anchor": { "type": "room_wall_top", "room": "Security", "normX": 0.5, "offsetY": 0.25 }
+    },
+    {
+      "id": "ny2027_security_star_decal",
+      "room": "Security",
+      "sprite": "ny2027_star_decal.png",
+      "x": -12.8,
+      "y": -6.2,
+      "scale": 0.58,
+      "rotation": 0.0,
+      "layer": "background",
+      "sortingOrderOffset": 1,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": { "type": "none" },
+      "anchor": { "type": "room_corner", "room": "Security", "corner": "bottom_right", "requireWalkable": true, "clearanceRadius": 0.45 }
     },
     {
       "id": "ny2027_upper_engine_plaque",
@@ -513,6 +637,21 @@
       "anchor": { "type": "room_wall_top", "room": "LowerEngine", "normX": 0.5, "offsetY": 0.25 }
     },
     {
+      "id": "ny2027_lower_engine_party_barrel",
+      "room": "LowerEngine",
+      "sprite": "ny2027_party_barrel.png",
+      "x": -18.0,
+      "y": -13.0,
+      "scale": 0.76,
+      "rotation": 0.0,
+      "layer": "ysort",
+      "sortingOrderOffset": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.15,
+      "animation": { "type": "none" },
+      "anchor": { "type": "room_corner", "room": "LowerEngine", "corner": "bottom_left", "requireWalkable": true, "clearanceRadius": 0.52 }
+    },
+    {
       "id": "ny2027_reactor_plaque",
       "room": "Reactor",
       "sprite": "ny2027_wall_plaque.png",
@@ -528,12 +667,27 @@
       "anchor": { "type": "room_wall_top", "room": "Reactor", "normX": 0.5, "offsetY": 0.25 }
     },
     {
+      "id": "ny2027_reactor_star_decal",
+      "room": "Reactor",
+      "sprite": "ny2027_star_decal.png",
+      "x": -20.5,
+      "y": -7.8,
+      "scale": 0.6,
+      "rotation": 0.0,
+      "layer": "background",
+      "sortingOrderOffset": 1,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animation": { "type": "none" },
+      "anchor": { "type": "room_corner", "room": "Reactor", "corner": "bottom_right", "requireWalkable": true, "clearanceRadius": 0.45 }
+    },
+    {
       "id": "ny2027_hallway_caf_weapons",
       "room": "Hallways",
       "sprite": "ny2027_string_lights_0.png",
       "x": 5.5,
-      "y": 2.2,
-      "scale": 0.85,
+      "y": 1.4,
+      "scale": 0.84,
       "rotation": 0.0,
       "layer": "foreground",
       "sortingOrderOffset": 2,
@@ -544,7 +698,7 @@
         "frames": ["ny2027_string_lights_0.png", "ny2027_string_lights_1.png", "ny2027_string_lights_2.png"],
         "fps": 2.2
       },
-      "anchor": { "type": "hallway_midpoint", "room": "Cafeteria", "targetRoom": "Weapons", "offsetY": 0.75 }
+      "anchor": { "type": "hallway_midpoint", "room": "Cafeteria", "targetRoom": "Weapons", "offsetY": 0.35 }
     },
     {
       "id": "ny2027_hallway_caf_medbay",
@@ -552,7 +706,7 @@
       "sprite": "ny2027_string_lights_0.png",
       "x": -7.2,
       "y": 1.2,
-      "scale": 0.85,
+      "scale": 0.84,
       "rotation": 0.0,
       "layer": "foreground",
       "sortingOrderOffset": 2,
@@ -563,7 +717,7 @@
         "frames": ["ny2027_string_lights_0.png", "ny2027_string_lights_1.png", "ny2027_string_lights_2.png"],
         "fps": 2.2
       },
-      "anchor": { "type": "hallway_midpoint", "room": "Cafeteria", "targetRoom": "MedBay", "offsetY": 0.75 }
+      "anchor": { "type": "hallway_midpoint", "room": "Cafeteria", "targetRoom": "MedBay", "offsetY": 0.35 }
     },
     {
       "id": "ny2027_hallway_caf_storage",
@@ -571,7 +725,7 @@
       "sprite": "ny2027_string_lights_0.png",
       "x": -1.2,
       "y": -5.5,
-      "scale": 0.85,
+      "scale": 0.84,
       "rotation": 0.0,
       "layer": "foreground",
       "sortingOrderOffset": 2,
@@ -582,7 +736,7 @@
         "frames": ["ny2027_string_lights_0.png", "ny2027_string_lights_1.png", "ny2027_string_lights_2.png"],
         "fps": 2.2
       },
-      "anchor": { "type": "hallway_midpoint", "room": "Cafeteria", "targetRoom": "Storage", "offsetY": 0.5 }
+      "anchor": { "type": "hallway_midpoint", "room": "Cafeteria", "targetRoom": "Storage", "offsetY": 0.25 }
     },
     {
       "id": "ny2027_hallway_storage_electrical",
@@ -601,14 +755,14 @@
         "frames": ["ny2027_string_lights_0.png", "ny2027_string_lights_1.png", "ny2027_string_lights_2.png"],
         "fps": 2.2
       },
-      "anchor": { "type": "hallway_midpoint", "room": "Storage", "targetRoom": "Electrical", "offsetY": 0.65 }
+      "anchor": { "type": "hallway_midpoint", "room": "Storage", "targetRoom": "Electrical", "offsetY": 0.3 }
     },
     {
       "id": "ny2027_hallway_weapons_nav",
       "room": "Hallways",
       "sprite": "ny2027_string_lights_0.png",
-      "x": 13.0,
-      "y": -1.2,
+      "x": 12.2,
+      "y": -3.6,
       "scale": 0.82,
       "rotation": 0.0,
       "layer": "foreground",
@@ -620,7 +774,7 @@
         "frames": ["ny2027_string_lights_0.png", "ny2027_string_lights_1.png", "ny2027_string_lights_2.png"],
         "fps": 2.2
       },
-      "anchor": { "type": "hallway_midpoint", "room": "Weapons", "targetRoom": "Navigation", "offsetY": 0.65 }
+      "anchor": { "type": "hallway_midpoint", "room": "Weapons", "targetRoom": "Navigation", "offsetY": 0.3 }
     },
     {
       "id": "ny2027_hallway_upper_security",
@@ -639,7 +793,7 @@
         "frames": ["ny2027_string_lights_0.png", "ny2027_string_lights_1.png", "ny2027_string_lights_2.png"],
         "fps": 2.2
       },
-      "anchor": { "type": "hallway_midpoint", "room": "UpperEngine", "targetRoom": "Security", "offsetY": 0.65 }
+      "anchor": { "type": "hallway_midpoint", "room": "UpperEngine", "targetRoom": "Security", "offsetY": 0.3 }
     }
   ]
 }
